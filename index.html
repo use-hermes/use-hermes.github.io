@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes — Run your Mac apps anywhere. Like they're native.</title>
+<meta name="description" content="Hermes streams individual macOS windows to Ubuntu, Windows, Android and iOS as native local windows. Open source, GPLv3, local network only.">
+<meta property="og:title" content="Hermes by THEROVERSE">
+<meta property="og:description" content="Run your Mac apps anywhere. Like they're native.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://use-hermes.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Hermes home">
+    <svg class="wing" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs><path fill="url(#wg)" d="M24 3 40 12v14c0 10-7 16-16 19C15 42 8 36 8 26V12L24 3Zm0 6.2L13 15.4V26c0 7 4.6 11.6 11 13.8C30.4 37.6 35 33 35 26V15.4L24 9.2Z"/><path fill="url(#wg)" d="M15 29c5.5-1 9-4.5 10.5-10L33 15c-.8 8.5-6 15-15 16.5L15 29Zm1.5 4.2c4.6-.8 7.8-3.4 9.4-7.6l5.6-3.2c-.7 6.4-5 11.3-12.4 12.4l-2.6-1.6Z"/></svg>
+    <span>Hermes</span><small>THEROVERSE</small>
+  </a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a><a href="#how">How It Works</a><a href="#download">Download</a><a href="#roadmap">Roadmap</a>
+    <a href="https://github.com/netovieira/hermes" rel="noopener">GitHub <span class="stars" id="stars" hidden></span></a>
+  </nav>
+  <a class="btn btn-primary btn-sm" href="#download">Download <span data-version>v0.1.0</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="badge">Open Source · GPLv3 · macOS Host + Native Clients</p>
+  <h1>Run your Mac apps anywhere.<br><span class="grad">Like they're native.</span></h1>
+  <p class="sub">Hermes streams individual macOS windows with Retina sharpness, native window controls, shared clipboard, and instant Spotlight launch — no clunky full-desktop remote sessions.</p>
+  <div class="cta">
+    <a class="btn btn-primary" data-asset="deb" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/hermes-client_0.1.0_amd64.deb">Download for Ubuntu (.deb)</a>
+    <a class="btn btn-ghost" data-asset="dmg" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/Hermes-0.1.0-macos-universal.dmg">Download macOS Server (.dmg)</a>
+  </div>
+  <p class="hero-note">One app, automatic role: macOS is always the server, every other device is a client. Latest release <a data-release-link href="https://github.com/netovieira/hermes/releases/tag/v0.1.0"><span data-version>v0.1.0</span> on GitHub</a>.</p>
+
+  <div class="showcase" aria-label="Hermes running macOS apps as native Ubuntu windows">
+    <div class="desktop-bar"><span class="dot-menu"></span><strong>Activities</strong><span class="desktop-clock">Tue 14:24</span><span class="desktop-icons">◐ ⏻</span></div>
+    <div class="dock" aria-hidden="true"><span class="dock-app active">◈</span><span class="dock-app">▣</span><span class="dock-app">✉</span><span class="dock-app">♪</span><span class="dock-app">⚙</span></div>
+    <article class="window win-xcode">
+      <header><span class="win-title">⌘ Xcode — Hermes.xcodeproj</span><span class="win-controls"><i>−</i><i>▢</i><i>×</i></span></header>
+      <div class="code"><span class="ln">1</span><code><b>import</b> SwiftUI</code><span class="ln">2</span><code></code><span class="ln">3</span><code><b>struct</b> <em>HermesApp</em>: App {</code><span class="ln">4</span><code>  <b>var</b> body: <b>some</b> Scene {</code><span class="ln">5</span><code>    WindowGroup { ContentView() }</code><span class="ln">6</span><code>  }</code><span class="ln">7</span><code>}</code></div>
+      <footer>macOS window · native Ubuntu controls · Retina 2x</footer>
+    </article>
+    <article class="window win-safari">
+      <header><span class="win-title">◎ Safari — use-hermes.github.io</span><span class="win-controls"><i>−</i><i>▢</i><i>×</i></span></header>
+      <div class="safari-body"><strong>Hermes</strong><p>Your Mac, in every window.</p><span class="pill">● Connected · LAN · 4 ms</span></div>
+    </article>
+    <aside class="spotlight">
+      <label><span>⌕</span><input value="xcode" readonly aria-label="Hermes Spotlight search example"><kbd>Alt+Space</kbd></label>
+      <ul>
+        <li class="sel"><span class="app-ico indigo">⌘</span><div><strong>Xcode</strong><small>Mac app · opens as native window</small></div><kbd>↵</kbd></li>
+        <li><span class="app-ico cyan">◎</span><div><strong>Safari</strong><small>Mac app</small></div></li>
+        <li><span class="app-ico amber">▣</span><div><strong>Files</strong><small>Local Ubuntu app</small></div></li>
+        <li><span class="app-ico violet">=</span><div><strong>42 × 1.618 = 67.956</strong><small>Calculator</small></div></li>
+      </ul>
+      <footer>Hermes Spotlight — Mac + local apps, one launcher</footer>
+    </aside>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <p class="eyebrow">Core features</p><h2>Windows, not desktops.</h2>
+  <div class="bento">
+    <article class="card wide"><span class="ico">▦</span><h3>Per-Window Native Streaming</h3><p>Each macOS app opens in its own native window with Retina 2x capture, crisp scaling, and bidirectional minimize, maximize and resize.</p></article>
+    <article class="card"><span class="ico">⌕</span><h3>Unified Hermes Spotlight</h3><p><kbd>Alt+Space</kbd> launches Mac apps, local apps, URLs, calculator results and commands from one fast native launcher.</p></article>
+    <article class="card"><span class="ico">⧉</span><h3>Seamless Shared Clipboard</h3><p>Copy text, screenshots, images and files between Mac and client, with per-direction privacy toggles.</p></article>
+    <article class="card"><span class="ico">⇪</span><h3>Direct File Sharing</h3><p>Drag and drop files between devices, with persistent transfer history and one-click folder open.</p></article>
+    <article class="card"><span class="ico">↻</span><h3>Auto-Reconnect, Zero Config LAN</h3><p>Hermes discovers your Mac on the local network and reconnects to your last server on startup.</p></article>
+    <article class="card wide"><span class="ico">⬡</span><h3>Privacy-First &amp; Local Network</h3><p>Direct peer-to-peer streaming on your LAN. No cloud relays, no accounts, 100% open source under GPLv3 — audit it, build it, ship it.</p></article>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <p class="eyebrow">How it works</p><h2>Three steps to your Mac, everywhere.</h2>
+  <ol class="steps">
+    <li><span>01</span><h3>Install Hermes on macOS</h3><p>Universal build for Apple Silicon and Intel. On first launch, grant <strong>Screen Recording</strong> and <strong>Accessibility</strong> in System Settings → Privacy &amp; Security.</p></li>
+    <li><span>02</span><h3>Install Hermes on your device</h3><p>Ubuntu/Debian, Windows, Android, or iOS/iPadOS via sideload. The role is automatic — clients find your Mac on the LAN.</p></li>
+    <li><span>03</span><h3>Press Alt+Space</h3><p>Launch any Mac app straight into your workflow, as a native window beside your local apps.</p></li>
+  </ol>
+</section>
+
+<section id="download" class="section">
+  <p class="eyebrow">Platform support &amp; downloads</p>
+  <h2>Download Hermes <span data-version>v0.1.0</span></h2>
+  <p class="section-sub">Every platform below ships in the latest GitHub release. Links resolve dynamically to the newest release assets; verify your download with <a data-asset="sha" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+  <div class="downloads">
+    <article class="card dl"><header><span class="ico"></span><span class="pill ok">Available</span></header><h3>macOS Server</h3><p>Universal — Apple Silicon + Intel. The host every client connects to.</p><a class="btn btn-primary" data-asset="dmg" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/Hermes-0.1.0-macos-universal.dmg">Download .dmg</a><small data-file="dmg">Hermes-0.1.0-macos-universal.dmg · 2.4 MB</small></article>
+    <article class="card dl"><header><span class="ico">◈</span><span class="pill ok">Available</span></header><h3>Ubuntu / Debian Client</h3><p>Native windows, tray icon and Hermes Spotlight on your desktop.</p><a class="btn btn-primary" data-asset="deb" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/hermes-client_0.1.0_amd64.deb">Download .deb</a><small data-file="deb">hermes-client_0.1.0_amd64.deb · 0.6 MB</small><a class="extra" data-asset="gnome" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/hermes-spaces-gnome-extension_0.1.0.zip">+ Optional GNOME Spaces extension (.zip)</a></article>
+    <article class="card dl"><header><span class="ico">⊞</span><span class="pill ok">Available</span></header><h3>Windows Client</h3><p>Mac apps as native Windows windows, x64.</p><a class="btn btn-primary" data-asset="exe" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/Hermes-0.1.0-windows-x64.exe">Download .exe</a><small data-file="exe">Hermes-0.1.0-windows-x64.exe · 58.6 MB</small></article>
+    <article class="card dl"><header><span class="ico">▣</span><span class="pill ok">Available</span></header><h3>Android Client</h3><p>Your Mac apps on phone and tablet, over your LAN.</p><a class="btn btn-primary" data-asset="apk" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/Hermes-0.1.0-android.apk">Download .apk</a><small data-file="apk">Hermes-0.1.0-android.apk · 5.4 MB</small></article>
+    <article class="card dl"><header><span class="ico"></span><span class="pill warn">Sideload</span></header><h3>iOS / iPadOS Client</h3><p>Unsigned IPA for AltStore / Sideloadly. Not on the App Store yet — install it honestly, eyes open.</p><a class="btn btn-primary" data-asset="ipa" href="https://github.com/netovieira/hermes/releases/download/v0.1.0/Hermes-0.1.0-ios.ipa">Download .ipa</a><small data-file="ipa">Hermes-0.1.0-ios.ipa · 2.3 MB · unsigned</small></article>
+    <article class="card dl source"><header><span class="ico">⌥</span><span class="pill ok">GPLv3</span></header><h3>Build from Source</h3><p>Free as in freedom. Clone it, read it, compile it yourself.</p><a class="btn btn-ghost" href="https://github.com/netovieira/hermes">github.com/netovieira/hermes</a><small>Release notes &amp; checksums on GitHub</small></article>
+  </div>
+</section>
+
+<section id="roadmap" class="section roadmap">
+  <p class="eyebrow">Roadmap</p><h2>Where Hermes flies next.</h2>
+  <ul>
+    <li><strong>Polish the bridge</strong><span>Latency, window chrome and reconnect hardening from real-world use.</span></li>
+    <li><strong>Signed builds</strong><span>macOS notarization and signed installers, so first launch is boring.</span></li>
+    <li><strong>More Linux packaging</strong><span>.rpm and friends beside the .deb.</span></li>
+    <li><strong>Game mode</strong><span>Full-screen streaming for games, after the window bridge is proven.</span></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <div class="brand"><span>Hermes</span><small>THEROVERSE</small></div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/netovieira/hermes">GitHub</a>
+    <a href="https://github.com/netovieira/hermes/releases">Releases</a>
+    <a href="https://github.com/use-hermes/use-hermes.github.io">use-hermes</a>
+    <a href="https://www.gnu.org/licenses/gpl-3.0.html">License · GPLv3</a>
+  </nav>
+  <p>Open source by THEROVERSE. Your Mac, in every window.</p>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
