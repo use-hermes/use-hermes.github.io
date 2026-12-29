@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/hermes-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -40,7 +40,7 @@
 <section class="hero">
   <img class="hero-icon" src="assets/hermes-icon.png" alt="Hermes" width="96" height="96">
   <p class="badge" data-i18n="badge">Código aberto · GPLv3 · Servidor macOS + clientes nativos</p>
-  <h1><span data-i18n="h1a">Rode os apps do seu Mac em qualquer lugar.</span><br><span class="grad" data-i18n="h1b">Como se fossem nativos.</span></h1>
+  <h1><span data-i18n="h1a">Rode os apps do seu Mac em qualquer lugar.</span><br><span class="headline-accent" data-i18n="h1b">Como se fossem nativos.</span></h1>
   <p class="sub" data-i18n="sub">O Hermes transmite janelas individuais do macOS com nitidez Retina, controles de janela nativos, área de transferência compartilhada e abertura instantânea pelo Spotlight — sem sessões remotas desajeitadas de área de trabalho inteira.</p>
   <div class="cta">
     <a class="btn btn-primary" id="primary-download" data-asset="deb" href="https://github.com/netovieira/hermes/releases/latest"><span id="primary-label">Download para Ubuntu (.deb)</span> <span data-version></span></a>
@@ -75,19 +75,19 @@
 </section>
 
 <section id="features" class="section">
-  <p class="eyebrow" data-i18n="featuresEyebrow">Recursos principais</p><h2 data-i18n="featuresH2">Janelas, não áreas de trabalho.</h2>
+  <h2 data-i18n="featuresH2">Janelas, não áreas de trabalho.</h2>
   <div class="bento">
-    <article class="card wide"><span class="ico">▦</span><h3 data-i18n="f1t">Transmissão nativa por janela</h3><p data-i18n="f1p">Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.</p></article>
-    <article class="card"><span class="ico">⌕</span><h3>Hermes Spotlight</h3><p><kbd>Alt+Space</kbd> <span data-i18n="f2p">abre apps do Mac, apps locais, URLs, resultados de calculadora e comandos num lançador nativo rápido.</span></p></article>
-    <article class="card"><span class="ico">⧉</span><h3 data-i18n="f3t">Área de transferência compartilhada</h3><p data-i18n="f3p">Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com controles de privacidade por direção.</p></article>
-    <article class="card"><span class="ico">⇪</span><h3 data-i18n="f4t">Compartilhamento direto de arquivos</h3><p data-i18n="f4p">Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.</p></article>
-    <article class="card"><span class="ico">↻</span><h3 data-i18n="f5t">Reconexão automática, LAN sem configuração</h3><p data-i18n="f5p">O Hermes descobre seu Mac na rede local e reconecta ao último servidor ao abrir.</p></article>
-    <article class="card wide"><span class="ico">⬡</span><h3 data-i18n="f6t">Privacidade e rede local</h3><p data-i18n="f6p">Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas, 100% código aberto sob GPLv3 — audite, compile, distribua.</p></article>
+    <article class="card wide"><div class="card-head"><span class="ico">▦</span><h3 data-i18n="f1t">Transmissão nativa por janela</h3></div><p data-i18n="f1p">Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.</p></article>
+    <article class="card"><div class="card-head"><span class="ico">⌕</span><h3>Hermes Spotlight</h3></div><p><kbd>Alt+Space</kbd> <span data-i18n="f2p">abre apps do Mac, apps locais, URLs, resultados de calculadora e comandos num lançador nativo rápido.</span></p></article>
+    <article class="card"><div class="card-head"><span class="ico">⧉</span><h3 data-i18n="f3t">Área de transferência compartilhada</h3></div><p data-i18n="f3p">Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com controles de privacidade por direção.</p></article>
+    <article class="card"><div class="card-head"><span class="ico">⇪</span><h3 data-i18n="f4t">Compartilhamento direto de arquivos</h3></div><p data-i18n="f4p">Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.</p></article>
+    <article class="card"><div class="card-head"><span class="ico">↻</span><h3 data-i18n="f5t">Reconexão automática, LAN sem configuração</h3></div><p data-i18n="f5p">O Hermes descobre seu Mac na rede local e reconecta ao último servidor ao abrir.</p></article>
+    <article class="card wide"><div class="card-head"><span class="ico">⬡</span><h3 data-i18n="f6t">Privacidade e rede local</h3></div><p data-i18n="f6p">Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas, 100% código aberto sob GPLv3 — audite, compile, distribua.</p></article>
   </div>
 </section>
 
 <section id="how" class="section">
-  <p class="eyebrow" data-i18n="howEyebrow">Como funciona</p><h2 data-i18n="howH2">Três passos até o seu Mac, em todo lugar.</h2>
+  <h2 data-i18n="howH2">Três passos até o seu Mac, em todo lugar.</h2>
   <ol class="steps">
     <li><span>01</span><h3 data-i18n="s1t">Instale o Hermes no macOS</h3><p data-i18n="s1p">Versão universal para Apple Silicon e Intel. Na primeira abertura, conceda Gravação de Tela e Acessibilidade em Ajustes do Sistema → Privacidade e Segurança.</p></li>
     <li><span>02</span><h3 data-i18n="s2t">Instale o Hermes no seu aparelho</h3><p data-i18n="s2p">Ubuntu/Debian, Windows, Android ou iOS/iPadOS via sideload. O papel é automático — os clientes encontram seu Mac na LAN.</p></li>
@@ -96,21 +96,20 @@
 </section>
 
 <section id="download" class="section">
-  <p class="eyebrow" data-i18n="dlEyebrow">Plataformas e downloads</p>
   <h2><span data-i18n="dlH2">Baixe o Hermes</span> <span data-version></span></h2>
   <p class="section-sub"><span data-i18n="dlSub">Todas as plataformas abaixo saem na última release do GitHub. Os links sempre apontam para os arquivos da versão mais nova; confira seu download com o</span> <a data-asset="sha" href="https://github.com/netovieira/hermes/releases/latest">SHA256SUMS.txt</a>.</p>
   <div class="downloads">
-    <article class="card dl" data-platform="macos"><header><span class="ico"></span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="macT">Servidor macOS</h3><p data-i18n="macP">Universal — Apple Silicon + Intel. O anfitrião ao qual todo cliente se conecta.</p><a class="btn btn-primary" data-asset="dmg" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlDmg">Baixar .dmg</a><small data-file="dmg"></small></article>
+    <article class="card dl" data-platform="macos"><header><span class="ico">⌘</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="macT">Servidor macOS</h3><p data-i18n="macP">Universal — Apple Silicon + Intel. O anfitrião ao qual todo cliente se conecta.</p><a class="btn btn-primary" data-asset="dmg" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlDmg">Baixar .dmg</a><small data-file="dmg"></small></article>
     <article class="card dl" data-platform="linux"><header><span class="ico">◈</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="linuxT">Cliente Ubuntu / Debian</h3><p data-i18n="linuxP">Janelas nativas, ícone na bandeja e Hermes Spotlight na sua área de trabalho.</p><a class="btn btn-primary" data-asset="deb" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlDeb">Baixar .deb</a><small data-file="deb"></small><a class="extra" data-asset="gnome" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="gnomeExtra">+ Extensão GNOME Spaces opcional (.zip)</a></article>
     <article class="card dl" data-platform="windows"><header><span class="ico">⊞</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="winT">Cliente Windows</h3><p data-i18n="winP">Apps do Mac como janelas nativas do Windows, x64.</p><a class="btn btn-primary" data-asset="exe" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlExe">Baixar .exe</a><small data-file="exe"></small></article>
     <article class="card dl" data-platform="android"><header><span class="ico">▣</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="androidT">Cliente Android</h3><p data-i18n="androidP">Seus apps do Mac no celular e no tablet, pela sua LAN.</p><a class="btn btn-primary" data-asset="apk" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlApk">Baixar .apk</a><small data-file="apk"></small></article>
-    <article class="card dl" data-platform="ios"><header><span class="ico"></span><span class="pill warn">Sideload</span></header><h3 data-i18n="iosT">Cliente iOS / iPadOS</h3><p data-i18n="iosP">IPA não assinado para AltStore / Sideloadly. Ainda não está na App Store — instale com os olhos abertos.</p><a class="btn btn-primary" data-asset="ipa" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlIpa">Baixar .ipa</a><small data-file="ipa"></small></article>
+    <article class="card dl" data-platform="ios"><header><span class="ico">◻</span><span class="pill warn">Sideload</span></header><h3 data-i18n="iosT">Cliente iOS / iPadOS</h3><p data-i18n="iosP">IPA não assinado para AltStore / Sideloadly. Ainda não está na App Store — instale com os olhos abertos.</p><a class="btn btn-primary" data-asset="ipa" href="https://github.com/netovieira/hermes/releases/latest" data-i18n="dlIpa">Baixar .ipa</a><small data-file="ipa"></small></article>
     <article class="card dl source"><header><span class="ico">⌥</span><span class="pill ok">GPLv3</span></header><h3 data-i18n="sourceT">Compile do código-fonte</h3><p data-i18n="sourceP">Livre como em liberdade. Clone, leia e compile você mesmo.</p><a class="btn btn-ghost" href="https://github.com/netovieira/hermes">github.com/netovieira/hermes</a><small data-i18n="sourceSmall">Notas da versão e checksums no GitHub</small></article>
   </div>
 </section>
 
 <section id="roadmap" class="section roadmap">
-  <p class="eyebrow">Roadmap</p><h2 data-i18n="roadH2">Para onde o Hermes voa agora.</h2>
+  <h2 data-i18n="roadH2">Para onde o Hermes voa agora.</h2>
   <ul>
     <li><strong data-i18n="r1t">Polir a ponte</strong><span data-i18n="r1p">Latência, moldura das janelas e reconexão reforçadas pelo uso real.</span></li>
     <li><strong data-i18n="r2t">Versões assinadas</strong><span data-i18n="r2p">Notarização no macOS e instaladores assinados, para a primeira abertura ser sem graça.</span></li>
@@ -126,7 +125,6 @@
       <p><strong>18 <span data-i18n="authorYears">anos</span></strong><span data-i18n="authorBuilding">construindo software</span></p>
     </div>
     <div class="author-copy">
-      <p class="eyebrow" data-i18n="authorEyebrow">Código nascido de experiência real</p>
       <h2 data-i18n="authorH2">Construído por quem vive entre dois sistemas.</h2>
       <p><span data-i18n="authorBioBefore">Sou </span><strong>Anthero Vieira Neto</strong><span data-i18n="authorBioAfter">, arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais — do código à cultura de entrega.</span></p>
       <p data-i18n="authorStory">O Hermes nasceu da mesma vontade de eliminar fricção que move o THEROVERSE — só que apontada para a fronteira entre o Mac e todo o resto. Em vez de trocar de máquina para usar um app, o mensageiro atravessa a rede local e traz a janela até você.</p>
@@ -142,7 +140,6 @@
 <section id="ecosystem" class="section ecosystem">
   <div class="eco-panel">
     <div class="eco-copy">
-      <p class="eyebrow" data-i18n="ecoEyebrow">Ecossistema THEROVERSE</p>
       <h2 data-i18n="ecoH2">Hermes é uma peça de um universo maior.</h2>
       <p data-i18n="ecoP">No THEROVERSE, cada produto ocupa o seu lugar e resolve uma parte do caminho. O Hermes é o mensageiro: atravessa a rede local e leva as janelas do seu Mac para onde você estiver. Conheça as outras peças desse ecossistema.</p>
       <a class="btn btn-primary" href="https://theroverse.github.io/" data-i18n="ecoButton">Explorar o THEROVERSE</a>
@@ -157,10 +154,10 @@
     </div>
   </div>
 </section>
+
 <section id="support" class="section support">
   <div class="support-card">
     <div class="support-copy">
-      <p class="eyebrow" data-i18n="supportEyebrow">Apoie o projeto</p>
       <h2 data-i18n="supportH2">Apoie o Hermes ☕</h2>
       <p data-i18n="supportP">O Hermes é gratuito, código aberto e feito por uma pessoa só. Se ele te ajudou a usar os apps do seu Mac onde você estiver, você pode apoiar o projeto com um Pix de qualquer valor — só se quiser, sem obrigação nenhuma. Nada do Hermes fica atrás de pagamento.</p>
       <p data-i18n="supportHow">Aponte a câmera do app do banco para o QR ou use o Pix copia e cola:</p>
