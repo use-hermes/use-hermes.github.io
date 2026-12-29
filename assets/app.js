@@ -55,6 +55,12 @@
       authorBioAfter: ", arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais — do código à cultura de entrega.",
       authorStory: "O Hermes nasceu da mesma vontade de eliminar fricção que move o THEROVERSE — só que apontada para a fronteira entre o Mac e todo o resto. Em vez de trocar de máquina para usar um app, o mensageiro atravessa a rede local e traz a janela até você.",
       authorPortfolio: "Currículo e portfólio",
+      navSupport: "Apoie", supportEyebrow: "Apoie o projeto", supportH2: "Apoie o Hermes ☕",
+      supportP: "O Hermes é gratuito, código aberto e feito por uma pessoa só. Se ele te ajudou a usar os apps do seu Mac onde você estiver, você pode apoiar o projeto com um Pix de qualquer valor — só se quiser, sem obrigação nenhuma. Nada do Hermes fica atrás de pagamento.",
+      supportHow: "Aponte a câmera do app do banco para o QR ou use o Pix copia e cola:",
+      supportCopy: "Copiar Pix (copia e cola)", supportCopied: "Pix copiado!", supportCopyFail: "Selecione o código acima e copie",
+      supportKey: "Chave Pix aleatória:", supportThanks: "Você escolhe o valor no app do banco. Obrigado!",
+      supportQrAlt: "QR Code Pix para apoiar o Hermes",
       releases: "Versões", license: "Licença · GPLv3", footerBefore: "Código aberto da ", footerAfter: ". Seu Mac, em cada janela.",
       unsigned: "não assinado", yourSystem: "Seu sistema",
       detected: "Detectamos {os} neste aparelho — o botão principal já baixa a versão certa. As outras plataformas estão logo abaixo.",
@@ -110,6 +116,12 @@
       authorBioAfter: ", a senior software architect and DevOps Engineer. I work with TypeScript, Python, Kubernetes and AI applied to real products — from code to delivery culture.",
       authorStory: "Hermes was born from the same drive to remove friction that powers THEROVERSE — aimed at the border between the Mac and everything else. Instead of switching machines to use an app, the messenger crosses your local network and brings the window to you.",
       authorPortfolio: "Résumé & portfolio",
+      navSupport: "Support", supportEyebrow: "Support the project", supportH2: "Support Hermes ☕",
+      supportP: "Hermes is free, open source and built by one person. If it helped you use your Mac apps wherever you are, you can support the project with a Pix payment of any amount — only if you want to, no obligation at all. Nothing in Hermes sits behind a paywall. (Pix is Brazil's instant payment system.)",
+      supportHow: "Point your banking app's camera at the QR code, or use the Pix copy-and-paste code:",
+      supportCopy: "Copy Pix code", supportCopied: "Pix code copied!", supportCopyFail: "Select the code above and copy it",
+      supportKey: "Random Pix key:", supportThanks: "You choose the amount in your banking app. Thank you!",
+      supportQrAlt: "Pix QR code to support Hermes",
       releases: "Releases", license: "License · GPLv3", footerBefore: "Open source by ", footerAfter: ". Your Mac, in every window.",
       unsigned: "unsigned", yourSystem: "Your system",
       detected: "We detected {os} on this device — the main button already downloads the right build. Other platforms are right below.",
@@ -165,6 +177,12 @@
       authorBioAfter: ", arquitecto de software sénior y DevOps Engineer. Trabajo con TypeScript, Python, Kubernetes e IA aplicada a productos reales — del código a la cultura de entrega.",
       authorStory: "Hermes nació del mismo impulso de eliminar fricción que mueve a THEROVERSE — apuntado a la frontera entre el Mac y todo lo demás. En vez de cambiar de máquina para usar una app, el mensajero cruza tu red local y trae la ventana hasta ti.",
       authorPortfolio: "Currículum y portafolio",
+      navSupport: "Apoyar", supportEyebrow: "Apoya el proyecto", supportH2: "Apoya a Hermes ☕",
+      supportP: "Hermes es gratuito, de código abierto y está hecho por una sola persona. Si te ayudó a usar las apps de tu Mac estés donde estés, puedes apoyar el proyecto con un Pix de cualquier valor — solo si quieres, sin ninguna obligación. Nada de Hermes queda detrás de un pago. (Pix es el sistema de pagos instantáneos de Brasil.)",
+      supportHow: "Apunta la cámara de la app de tu banco al código QR o usa el código Pix para copiar y pegar:",
+      supportCopy: "Copiar código Pix", supportCopied: "¡Código Pix copiado!", supportCopyFail: "Selecciona el código de arriba y cópialo",
+      supportKey: "Clave Pix aleatoria:", supportThanks: "Tú eliges el valor en la app de tu banco. ¡Gracias!",
+      supportQrAlt: "Código QR Pix para apoyar a Hermes",
       releases: "Versiones", license: "Licencia · GPLv3", footerBefore: "Código abierto de ", footerAfter: ". Tu Mac, en cada ventana.",
       unsigned: "sin firmar", yourSystem: "Tu sistema",
       detected: "Detectamos {os} en este dispositivo — el botón principal ya descarga la versión correcta. Las demás plataformas están justo abajo.",
@@ -257,6 +275,10 @@
       var v = t[el.getAttribute("data-i18n-aria")];
       if (typeof v === "string") el.setAttribute("aria-label", v);
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var v = t[el.getAttribute("data-i18n-alt")];
+      if (typeof v === "string") el.setAttribute("alt", v);
+    });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
@@ -279,6 +301,20 @@
     btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang")); });
   });
   setLang(initialLang());
+
+  // ---- Pix support: copy-and-paste code (same key as Vegvísir) ----
+  var pixCopy = document.getElementById("pix-copy");
+  var pixCode = document.getElementById("pix-code");
+  if (pixCopy && pixCode) {
+    pixCopy.addEventListener("click", function () {
+      var t = I18N[lang];
+      function done(ok) { pixCopy.textContent = ok ? t.supportCopied : t.supportCopyFail; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pixCode.textContent.trim()).then(
+          function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  }
 
   // ---- always the latest release ----
   var MATCHERS = {
