@@ -409,13 +409,9 @@
     })
     .catch(function () { /* stars stay hidden */ });
 
-  // ---- newsletter (Firebase/Firestore) ----
-  // Paste the Firebase web config of the Hermes project here to activate
-  // sign-ups (apiKey + projectId are public web identifiers, not secrets).
-  // Firestore rules must allow create-only on newsletter_subscribers.
-  // Sending the email itself is done server-side (Firebase Trigger Email
-  // extension / Cloud Function) when a new feature ships.
-  var FIREBASE = { apiKey: "", projectId: "" };
+  // ---- newsletter (Vercel + Resend) ----
+  // POSTs to the hermes-newsletter function; the Resend key lives only
+  // server-side. 503 = not configured yet, shown honestly as "soon".
   var newsForm = document.getElementById("newsletter-form");
   if (newsForm) {
     newsForm.addEventListener("submit", function (ev) {
@@ -427,38 +423,16 @@
       var email = (emailEl.value || "").trim().toLowerCase();
       if (newsForm.elements.website && newsForm.elements.website.value) return; // honeypot
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = t.newsInvalid; emailEl.focus(); return; }
-      if (!FIREBASE.apiKey || !FIREBASE.projectId) { status.textContent = t.newsSoon; return; }
       status.textContent = t.newsSending;
       submit.disabled = true;
       function finish(msg) { status.textContent = msg; submit.disabled = false; }
-      function docId() {
-        if (window.crypto && crypto.subtle && window.TextEncoder) {
-          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(email)).then(function (buf) {
-            return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-              return ("0" + b.toString(16)).slice(-2);
-            }).join("");
-          });
-        }
-        return Promise.resolve(null);
-      }
-      docId().then(function (id) {
-        var url = "https://firestore.googleapis.com/v1/projects/" + FIREBASE.projectId +
-          "/databases/(default)/documents/newsletter_subscribers?key=" + encodeURIComponent(FIREBASE.apiKey) +
-          (id ? "&documentId=" + id : "");
-        return fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: {
-            email: { stringValue: email },
-            lang: { stringValue: lang },
-            source: { stringValue: "use-hermes.github.io" },
-            status: { stringValue: "subscribed" },
-            createdAt: { timestampValue: new Date().toISOString() }
-          } })
-        });
+      fetch("https://newsletter.thero.live/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, lang: lang })
       }).then(function (r) {
         if (r.ok) { finish(t.newsOk); newsForm.reset(); }
-        else if (r.status === 409) { finish(t.newsAlready); }
+        else if (r.status === 503) { finish(t.newsSoon); }
         else { finish(t.newsError); }
       }).catch(function () { finish(t.newsError); });
     });
