@@ -82,12 +82,13 @@ jobs:
           $ffmpegExe = Join-Path $root.FullName 'bin\ffmpeg.exe'
           if (-not (Test-Path $ffmpegExe)) { throw "ffmpeg.exe ausente em $ffmpegExe" }
           $verOut = (& $ffmpegExe -version 2>&1) -join "`n"
+          $licOut = (& $ffmpegExe -L 2>&1) -join "`n"
           Write-Host ($verOut -split "`n" | Select-Object -First 5 | Out-String)
           if ($verOut -match '--enable-gpl' -or $verOut -match '--enable-nonfree') {
             throw 'Build FFmpeg baixado contém --enable-gpl ou --enable-nonfree!'
           }
-          if ($verOut -notmatch 'LGPL') {
-            throw 'Build FFmpeg baixado não declara licença LGPL!'
+          if ($licOut -notmatch 'Lesser General Public License' -and $licOut -notmatch 'LGPL') {
+            throw 'Build FFmpeg baixado não declara licença LGPL em ffmpeg -L!'
           }
           "HERMES_FFMPEG_DIR=$($root.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "FFmpeg LGPL validado: $($root.FullName)"
