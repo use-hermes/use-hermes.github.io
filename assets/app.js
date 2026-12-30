@@ -1,246 +1,565 @@
-// Hermes site: i18n pt-BR/en/es, OS detection for the primary download,
-// and download buttons always resolved against the latest GitHub release.
+// Hermes landing page: shared i18n (pt-BR/en/es), guided OS-aware Downloads,
+// live GitHub release resolution, stars counter, Pix copy, and newsletter form.
 (function () {
   "use strict";
   var REPO = "use-hermes/use-hermes.github.io";
   var LATEST = "https://github.com/" + REPO + "/releases/latest";
 
+  var PLATFORMS = {
+    macos: { asset: "dmg", role: "server", icon: "macOS" },
+    linux: { asset: "deb", role: "client", icon: "Ubuntu" },
+    windows: { asset: "exe", role: "client", icon: "Windows" },
+    android: { asset: "apk", role: "client", icon: "Android" },
+    ios: { asset: "ipa", role: "client", icon: "iOS" }
+  };
+
   var I18N = {
     "pt-BR": {
-      title: "Hermes — Rode os apps do seu Mac em qualquer lugar. Como se fossem nativos.",
-      description: "O Hermes transmite janelas individuais do macOS para Ubuntu, Windows, Android e iOS como janelas nativas locais. Gratuito, privado e só na rede local.",
-      brandHome: "Início do Hermes", langLabel: "Idioma",
-      navFeatures: "Recursos", navHow: "Como funciona", navDownload: "Download",
-      badge: "Gratuito · Rede local · Servidor macOS + clientes nativos",
-      h1a: "Rode os apps do seu Mac em qualquer lugar.", h1b: "Como se fossem nativos.",
-      sub: "O Hermes transmite janelas individuais do macOS com nitidez Retina, controles de janela nativos, área de transferência compartilhada e abertura instantânea pelo Spotlight — sem sessões remotas desajeitadas de área de trabalho inteira.",
+      title: "Hermes: rode os apps do seu Mac em qualquer lugar, como janelas nativas",
+      description: "O Hermes transmite janelas individuais do macOS para Ubuntu, Windows, Android e iOS na rede local. Beta gratuita (v0.x); modelo freemium a partir da v1.0.",
+      brandHome: "Início do Hermes",
+      langLabel: "Idioma",
+      navFeatures: "Recursos",
+      navHow: "Como funciona",
+      navDownload: "Download",
+      navCommunity: "Comunidade",
+      navSupport: "Apoie",
+      navStar: "Estrela",
+      starAria: "Deixar uma estrela no GitHub",
+      badge: "Beta gratuito (v0.x) · Freemium a partir da v1.0 · LAN local",
+      h1a: "Rode os apps do seu Mac em qualquer lugar.",
+      h1b: "Como se fossem nativos.",
+      sub: "O Hermes transmite janelas individuais do macOS com nitidez Retina, controles nativos, área de transferência compartilhada e abertura rápida pelo Spotlight. Sem sessões lentas de área de trabalho inteira.",
+      betaStrong: "Fase Beta (v0.x):",
+      betaText: "todos os recursos estão liberados gratuitamente durante o desenvolvimento. A partir da v1.0, o Hermes terá uma versão gratuita com recursos limitados e uma versão paga completa.",
+      betaTerms: "Ler Termos de Uso",
       heroNote: "Um app só, papel automático: o macOS é sempre o servidor, qualquer outro aparelho é cliente. Última versão",
-      onGithub: "no GitHub", showcaseLabel: "Hermes rodando apps do macOS como janelas nativas do Ubuntu",
-      activities: "Atividades", xcodeFoot: "Janela do macOS · controles nativos do Ubuntu · Retina 2x",
-      safariP: "Seu Mac, em cada janela.", connected: "● Conectado · LAN · 4 ms",
-      spotLabel: "Exemplo de busca do Hermes Spotlight", spotXcode: "App do Mac · abre como janela nativa",
-      macApp: "App do Mac", files: "Arquivos", localApp: "App local do Ubuntu", calculator: "Calculadora",
-      spotFoot: "Hermes Spotlight — apps do Mac + locais, um lançador só",
-      featuresEyebrow: "Recursos principais", featuresH2: "Janelas, não áreas de trabalho.",
-      f1t: "Transmissão nativa por janela", f1p: "Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.",
-      f2p: "abre apps do Mac, apps locais, URLs, resultados de calculadora e comandos num lançador nativo rápido.",
-      f3t: "Área de transferência compartilhada", f3p: "Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com controles de privacidade por direção.",
-      f4t: "Compartilhamento direto de arquivos", f4p: "Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.",
-      f5t: "Reconexão automática, LAN sem configuração", f5p: "O Hermes descobre seu Mac na rede local e reconecta ao último servidor ao abrir.",
-      f6t: "Privacidade e rede local", f6p: "Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas e sem telemetria — seus dados ficam sempre na sua rede.",
-      howEyebrow: "Como funciona", howH2: "Três passos até o seu Mac, em todo lugar.",
-      s1t: "Instale o Hermes no macOS", s1p: "Versão universal para Apple Silicon e Intel. Na primeira abertura, conceda Gravação de Tela e Acessibilidade em Ajustes do Sistema → Privacidade e Segurança.",
-      s2t: "Instale o Hermes no seu aparelho", s2p: "Ubuntu/Debian, Windows, Android ou iOS/iPadOS via sideload. O papel é automático — os clientes encontram seu Mac na LAN.",
-      s3t: "Aperte Alt+Space", s3p: "Abra qualquer app do Mac direto no seu fluxo, como janela nativa ao lado dos seus apps locais.",
-      dlEyebrow: "Plataformas e downloads", dlH2: "Baixe o Hermes",
-      dlSub: "Todas as plataformas abaixo saem na última release do GitHub. Os links sempre apontam para os arquivos da versão mais nova; confira seu download com o",
-      available: "Disponível",
-      macT: "Servidor macOS", macP: "Universal — Apple Silicon + Intel. O anfitrião ao qual todo cliente se conecta.", dlDmg: "Baixar .dmg",
-      linuxT: "Cliente Ubuntu / Debian", linuxP: "Janelas nativas, ícone na bandeja e Hermes Spotlight na sua área de trabalho.", dlDeb: "Baixar .deb",
-      gnomeExtra: "+ Extensão GNOME Spaces opcional (.zip)",
-      winT: "Cliente Windows", winP: "Apps do Mac como janelas nativas do Windows, x64.", dlExe: "Baixar .exe",
-      androidT: "Cliente Android", androidP: "Seus apps do Mac no celular e no tablet, pela sua LAN.", dlApk: "Baixar .apk",
-      iosT: "Cliente iOS / iPadOS", iosP: "IPA não assinado para AltStore / Sideloadly. Ainda não está na App Store — instale com os olhos abertos.", dlIpa: "Baixar .ipa",
-      sourceT: "Versões & Checksums", sourceP: "Histórico completo de releases, notas da versão e hashes SHA-256 oficiais no GitHub.", sourceSmall: "Notas da versão, checksums e avisos de licença",
-      roadH2: "Para onde o Hermes voa agora.",
-      r1t: "Polir a ponte", r1p: "Latência, moldura das janelas e reconexão reforçadas pelo uso real.",
-      r2t: "Versões assinadas", r2p: "Notarização no macOS e instaladores assinados, para a primeira abertura ser sem graça.",
-      r3t: "Mais pacotes Linux", r3p: ".rpm e companhia ao lado do .deb.",
-      r4t: "Modo jogo", r4p: "Transmissão em tela cheia para jogos, depois que a ponte de janelas estiver provada.",
-      ecoEyebrow: "Ecossistema THEROVERSE", ecoH2: "Hermes é uma peça de um universo maior.",
-      ecoP: "No THEROVERSE, cada produto ocupa o seu lugar e resolve uma parte do caminho. O Hermes é o mensageiro: atravessa a rede local e leva as janelas do seu Mac para onde você estiver. Conheça as outras peças desse ecossistema.",
-      ecoButton: "Explorar o THEROVERSE", ecoHere: "Você está aqui", ecoOpen: "Sem nuvem", ecoLocal: "Local primeiro", ecoCraft: "Feito para durar",
-      authorYears: "anos", authorBuilding: "construindo software", authorEyebrow: "Código nascido de experiência real",
-      authorH2: "Construído por quem vive entre dois sistemas.", authorBioBefore: "Sou ",
-      authorBioAfter: ", arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais — do código à cultura de entrega.",
-      authorStory: "O Hermes nasceu da mesma vontade de eliminar fricção que move o THEROVERSE — só que apontada para a fronteira entre o Mac e todo o resto. Em vez de trocar de máquina para usar um app, o mensageiro atravessa a rede local e traz a janela até você.",
+      onGithub: "no GitHub",
+      stageAria: "Animação mostrando o Hermes abrindo o Xcode do Mac como janela nativa em outro computador com transferência de arquivos e clipboard",
+      stageCaption: "Busca no Spotlight, clica e a janela do Mac aparece na sua tela com arquivos e clipboard sincronizados.",
+      featuresH2: "Janelas individuais, não uma tela remota inteira.",
+      f1t: "Transmissão nativa por janela",
+      f1p: "Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.",
+      f2t: "Hermes Spotlight",
+      f2p: "abre apps do Mac, apps locais, URLs, calculadora e comandos de terminal (Mac ou cliente) em um lançador nativo rápido.",
+      f3t: "Área de transferência compartilhada",
+      f3p: "Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com chaves de privacidade por direção.",
+      f4t: "Compartilhamento direto de arquivos",
+      f4p: "Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.",
+      f5t: "Reconexão automática na LAN",
+      f5p: "O Hermes encontra seu Mac na rede local sem configuração complicada e reconecta ao último servidor ao abrir.",
+      f6t: "Privacidade e rede local",
+      f6p: "Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas obrigatórias e sem telemetria na Beta.",
+      howH2: "Três passos até o seu Mac em outro aparelho.",
+      s1t: "1. Instale no Mac (Servidor)",
+      s1p: "Versão universal para Apple Silicon e Intel. Na primeira abertura, autorize Gravação de Tela e Acessibilidade em Ajustes do Sistema.",
+      s2t: "2. Instale no outro aparelho (Cliente)",
+      s2p: "Ubuntu/Debian, Windows, Android ou iOS/iPadOS via sideload. Os clientes encontram seu Mac automaticamente na rede local.",
+      s3t: "3. Aperte Alt+Space e trabalhe",
+      s3p: "Escolha qualquer app do Mac e ele abre como janela nativa ao lado dos seus programas locais.",
+      dlH2: "Baixe o Hermes",
+      dlSub: "Identificamos o seu sistema para mostrar exatamente o que instalar primeiro. Todos os instaladores da Beta v0.x são gratuitos; a partir da v1.0, haverá plano gratuito limitado e versão paga.",
+      dlBridgeServer: "Seu Mac (Servidor)",
+      dlBridgeClient: "Cliente selecionado",
+      dlPickLabel: "Usando outro aparelho? Escolha o sistema:",
+      dlDetectedMsg: "Detectamos {os} neste aparelho. O instalador certo já está em destaque abaixo.",
+      dlRoleHereServer: "Passo 1 · Este aparelho é o Servidor",
+      dlRoleHereClient: "Passo 1 · Este aparelho é o Cliente",
+      dlRoleOtherServer: "Passo 2 · Instale também no seu Mac",
+      dlRoleOtherClient: "Passo 2 · Escolha onde receber as janelas",
+      dlSelectedTag: "Selecionado",
+      dlYourSystem: "Seu sistema",
+      dlAvailable: "Beta gratuita",
+      dlSideload: "Sideload",
+      dlShaLabel: "Verificar integridade:",
+      dlAllReleases: "Histórico de releases",
+      dlNotices: "Avisos de licença",
+      dlSizePending: "Versão mais recente disponível no GitHub Releases",
+      dlUnsigned: "IPA não assinado",
+      dlOtherPickTitle: "Instale o cliente no outro aparelho",
+      dlOtherPickBody: "Depois de abrir o Hermes no Mac, selecione acima Ubuntu, Windows, Android ou iOS para baixar o app cliente.",
+      dlMacNeedTitle: "E no seu Mac, instale o Servidor",
+      dlMacNeedBody: "O Mac é sempre quem envia as janelas. Sem o servidor instalado nele, o cliente não tem apps para abrir.",
+      dlMacBtn: "Baixar Servidor macOS (.dmg)",
+      dlClientQuickBtn: "Escolher Ubuntu (.deb)",
+      platformCopy: {
+        macos: {
+          title: "Servidor macOS (.dmg)",
+          body: "Versão universal para Apple Silicon e Intel. É o anfitrião que compartilha seus apps com os clientes na LAN.",
+          btn: "Baixar para macOS (.dmg)",
+          steps: [
+            "Abra o .dmg e arraste o Hermes para Aplicativos.",
+            "Conceda Gravação de Tela e Acessibilidade na primeira execução."
+          ]
+        },
+        linux: {
+          title: "Cliente Ubuntu / Debian (.deb)",
+          body: "Janelas nativas, ícone na bandeja e Hermes Spotlight integrado ao seu desktop Linux.",
+          btn: "Baixar para Ubuntu (.deb)",
+          steps: [
+            "Instale o pacote .deb com a loja de apps ou dpkg -i.",
+            "Abra o Hermes e conecte ao seu Mac na mesma rede Wi-Fi ou cabo."
+          ],
+          extra: "+ Extensão GNOME Spaces opcional (.zip)"
+        },
+        windows: {
+          title: "Cliente Windows (.exe)",
+          body: "Apps do Mac abertos como janelas nativas do Windows x64, com ícone na bandeja e Spotlight em Alt+Space.",
+          btn: "Baixar para Windows (.exe)",
+          steps: [
+            "Execute o instalador .exe e conclua o assistente.",
+            "O Hermes inicia na bandeja pronto para localizar seu Mac."
+          ]
+        },
+        android: {
+          title: "Cliente Android (.apk)",
+          body: "Acesse seus apps do Mac no celular ou tablet pela rede local, com ajuste automático de orientação.",
+          btn: "Baixar para Android (.apk)",
+          steps: [
+            "Abra o .apk e permita a instalação de apps externos quando solicitado.",
+            "Conecte na mesma rede local do Mac."
+          ]
+        },
+        ios: {
+          title: "Cliente iOS / iPadOS (.ipa)",
+          body: "Pacote não assinado para sideload via AltStore ou Sideloadly (ainda fora da App Store).",
+          btn: "Baixar para iOS (.ipa)",
+          steps: [
+            "Envie o arquivo .ipa para o AltStore ou Sideloadly no seu computador.",
+            "Após instalar, confie no perfil em Ajustes e conecte na LAN."
+          ]
+        }
+      },
+      roadH2: "Para onde o Hermes vai agora.",
+      r1t: "Polir a ponte",
+      r1p: "Latência, moldura das janelas, clipboard e reconexão reforçados pelo uso real.",
+      r2t: "Versões assinadas",
+      r2p: "Notarização no macOS e instaladores assinados para eliminar avisos do sistema.",
+      r3t: "Mais pacotes Linux",
+      r3p: "Empacotamento .rpm e outras distros ao lado do .deb.",
+      r4t: "Lançamento v1.0 (freemium)",
+      r4p: "Versão gratuita mantida com recursos essenciais limitados e plano pago com todos os recursos avançados.",
+      ecoH2: "Hermes é uma peça de um universo maior.",
+      ecoP: "No THEROVERSE, cada produto resolve uma parte real do caminho. O Hermes é o mensageiro: atravessa a rede local e leva as janelas do seu Mac para onde você estiver.",
+      ecoButton: "Explorar o THEROVERSE",
+      authorYears: "anos",
+      authorBuilding: "construindo software",
+      authorH2: "Construído por quem vive entre dois sistemas.",
+      authorBioBefore: "Sou ",
+      authorBioAfter: ", arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais, do código à cultura de entrega.",
+      authorStory: "O Hermes nasceu da vontade de eliminar fricção entre o Mac e todo o resto. Em vez de trocar de máquina para abrir um app, a janela atravessa a rede local e chega até você.",
       authorPortfolio: "Currículo e portfólio",
-      navSupport: "Apoie", supportEyebrow: "Apoie o projeto", supportH2: "Apoie o Hermes ☕",
-      supportP: "O Hermes é gratuito e feito por uma pessoa só. Se ele te ajudou a usar os apps do seu Mac onde você estiver, você pode apoiar o projeto com um Pix de qualquer valor — só se quiser, sem obrigação nenhuma.",
-      supportHow: "Aponte a câmera do app do banco para o QR ou use o Pix copia e cola:",
-      supportCopy: "Copiar Pix (copia e cola)", supportCopied: "Pix copiado!", supportCopyFail: "Selecione o código acima e copie",
-      supportKey: "Chave Pix aleatória:", supportThanks: "Você escolhe o valor no app do banco. Obrigado!",
-      supportQrAlt: "QR Code Pix para apoiar o Hermes",
-      navCommunity: "Comunidade", navStar: "Estrela", starAria: "Deixar uma estrela no GitHub",
-      starButton: "Deixar uma estrela no GitHub", starNote: "É grátis, leva 5 segundos e ajuda mais gente a encontrar o Hermes.",
-      communityEyebrow: "Comunidade", communityH2: "Ajude o Hermes a voar mais longe.",
+      communityH2: "Ajude o Hermes a voar mais longe.",
       starH3: "Deixe uma estrela no GitHub",
-      starP: "Estrelas são o sinal que o GitHub usa para mostrar um projeto para mais desenvolvedores. Se o Hermes te ajudou — ou se você quer ver ele crescer — favorite o repositório. É o apoio mais rápido que existe.",
+      starP: "Estrelas ajudam mais desenvolvedores a descobrirem o Hermes e acompanham cada nova release pública.",
+      starButton: "Deixar uma estrela no GitHub",
       starSmall: "use-hermes/use-hermes.github.io · releases oficiais",
       newsH3: "Receba as novidades por e-mail",
-      newsP: "Um e-mail só quando sair feature nova ou versão importante do Hermes. Sem spam, sem vender seu endereço, cancele quando quiser.",
-      newsEmailLabel: "Seu e-mail", newsPlaceholder: "voce@exemplo.com", newsButton: "Quero receber",
-      newsSmall: "Cadastro guardado no Firebase do projeto, só para enviar as novidades do Hermes.",
-      newsFooter: "Newsletter", newsInvalid: "Confira o e-mail e tente de novo.",
-      newsSending: "Cadastrando…", newsOk: "Pronto! Você vai receber as novidades do Hermes. ★",
+      newsP: "Um e-mail apenas quando sair recurso novo ou aviso importante, incluindo a chegada da v1.0. Sem spam.",
+      newsEmailLabel: "Seu e-mail",
+      newsPlaceholder: "voce@exemplo.com",
+      newsButton: "Quero receber",
+      newsSmallBefore: "Cadastro opcional salvo no serviço do projeto. Leia nossa ",
+      newsPrivacyLink: "Política de Privacidade",
+      newsSmallAfter: ".",
+      newsFooter: "Newsletter",
+      newsInvalid: "Confira o e-mail e tente de novo.",
+      newsSending: "Cadastrando...",
+      newsOk: "Pronto! Você vai receber as novidades do Hermes.",
       newsAlready: "Esse e-mail já está cadastrado. Obrigado!",
       newsError: "Não consegui cadastrar agora. Tente de novo em instantes.",
-      newsSoon: "O cadastro está quase pronto. Enquanto isso, deixe a estrela no GitHub para acompanhar as novidades.",
-      releases: "Versões", license: "Avisos de licença", footerBefore: "Feito por ", footerAfter: ". Seu Mac, em cada janela.",
-      unsigned: "não assinado", yourSystem: "Seu sistema",
-      detected: "Detectamos {os} neste aparelho — o botão principal já baixa a versão certa. As outras plataformas estão logo abaixo.",
-      primary: { macos: "Baixar servidor macOS (.dmg)", linux: "Download para Ubuntu (.deb)", windows: "Download para Windows (.exe)", android: "Download para Android (.apk)", ios: "Download para iOS (.ipa)" },
-      secondaryMac: "Baixar servidor macOS (.dmg)", secondaryLinux: "Download para Ubuntu (.deb)"
+      newsSoon: "O cadastro está quase pronto. Enquanto isso, deixe uma estrela no GitHub.",
+      supportH2: "Apoie o Hermes",
+      supportP: "O Hermes está gratuito durante a Beta v0.x e manterá uma versão gratuita limitada após a v1.0 (com plano pago completo). Se o app te ajudou hoje, você pode apoiar o desenvolvimento com um Pix voluntário de qualquer valor. O Pix é uma contribuição espontânea e não equivale à compra antecipada de licença.",
+      supportHow: "Aponte a câmera do app do banco para o QR ou copie o código Pix:",
+      supportCopy: "Copiar Pix (copia e cola)",
+      supportCopied: "Pix copiado!",
+      supportCopyFail: "Selecione o código acima e copie",
+      supportKey: "Chave Pix aleatória:",
+      supportThanks: "Você escolhe o valor no app do banco. Obrigado!",
+      supportQrAlt: "QR Code Pix para apoiar o Hermes",
+      privacy: "Privacidade",
+      terms: "Termos de Uso",
+      releases: "Versões",
+      license: "Avisos de licença",
+      footerBefore: "Feito por ",
+      footerAfter: ". Seu Mac, em cada janela.",
+      primaryHero: {
+        macos: "Baixar Servidor macOS (.dmg)",
+        linux: "Baixar para Ubuntu (.deb)",
+        windows: "Baixar para Windows (.exe)",
+        android: "Baixar para Android (.apk)",
+        ios: "Baixar para iOS (.ipa)"
+      },
+      secondaryMac: "Baixar Servidor macOS (.dmg)",
+      secondaryLinux: "Baixar para Ubuntu (.deb)"
     },
     en: {
-      title: "Hermes — Run your Mac apps anywhere. Like they're native.",
-      description: "Hermes streams individual macOS windows to Ubuntu, Windows, Android and iOS as native local windows. Free, private, local network only.",
-      brandHome: "Hermes home", langLabel: "Language",
-      navFeatures: "Features", navHow: "How It Works", navDownload: "Download",
-      badge: "Free · Local LAN · macOS Host + Native Clients",
-      h1a: "Run your Mac apps anywhere.", h1b: "Like they're native.",
-      sub: "Hermes streams individual macOS windows with Retina sharpness, native window controls, shared clipboard, and instant Spotlight launch — no clunky full-desktop remote sessions.",
+      title: "Hermes: run your Mac apps anywhere, like native windows",
+      description: "Hermes streams individual macOS windows to Ubuntu, Windows, Android and iOS on your LAN. Free Beta (v0.x); freemium starting v1.0.",
+      brandHome: "Hermes home",
+      langLabel: "Language",
+      navFeatures: "Features",
+      navHow: "How It Works",
+      navDownload: "Download",
+      navCommunity: "Community",
+      navSupport: "Support",
+      navStar: "Star",
+      starAria: "Star Hermes on GitHub",
+      badge: "Free Beta (v0.x) · Freemium from v1.0 · Local LAN",
+      h1a: "Run your Mac apps anywhere.",
+      h1b: "Like they're native.",
+      sub: "Hermes streams individual macOS windows with Retina sharpness, native controls, shared clipboard, and instant Spotlight launch. No clunky full-desktop remote sessions.",
+      betaStrong: "Beta phase (v0.x):",
+      betaText: "every feature is free during active development. Starting at v1.0, Hermes will offer a limited free tier alongside a full paid version.",
+      betaTerms: "Read Terms of Use",
       heroNote: "One app, automatic role: macOS is always the server, every other device is a client. Latest release",
-      onGithub: "on GitHub", showcaseLabel: "Hermes running macOS apps as native Ubuntu windows",
-      activities: "Activities", xcodeFoot: "macOS window · native Ubuntu controls · Retina 2x",
-      safariP: "Your Mac, in every window.", connected: "● Connected · LAN · 4 ms",
-      spotLabel: "Hermes Spotlight search example", spotXcode: "Mac app · opens as native window",
-      macApp: "Mac app", files: "Files", localApp: "Local Ubuntu app", calculator: "Calculator",
-      spotFoot: "Hermes Spotlight — Mac + local apps, one launcher",
-      featuresEyebrow: "Core features", featuresH2: "Windows, not desktops.",
-      f1t: "Per-Window Native Streaming", f1p: "Each macOS app opens in its own native window with Retina 2x capture, crisp scaling, and bidirectional minimize, maximize and resize.",
-      f2p: "launches Mac apps, local apps, URLs, calculator results and commands from one fast native launcher.",
-      f3t: "Seamless Shared Clipboard", f3p: "Copy text, screenshots, images and files between Mac and client, with per-direction privacy toggles.",
-      f4t: "Direct File Sharing", f4p: "Drag and drop files between devices, with persistent transfer history and one-click folder open.",
-      f5t: "Auto-Reconnect, Zero Config LAN", f5p: "Hermes discovers your Mac on the local network and reconnects to your last server on startup.",
-      f6t: "Privacy-First & Local Network", f6p: "Direct peer-to-peer streaming on your LAN. No cloud relays, no accounts, no telemetry — your data always stays on your network.",
-      howEyebrow: "How it works", howH2: "Three steps to your Mac, everywhere.",
-      s1t: "Install Hermes on macOS", s1p: "Universal build for Apple Silicon and Intel. On first launch, grant Screen Recording and Accessibility in System Settings → Privacy & Security.",
-      s2t: "Install Hermes on your device", s2p: "Ubuntu/Debian, Windows, Android, or iOS/iPadOS via sideload. The role is automatic — clients find your Mac on the LAN.",
-      s3t: "Press Alt+Space", s3p: "Launch any Mac app straight into your workflow, as a native window beside your local apps.",
-      dlEyebrow: "Platform support & downloads", dlH2: "Download Hermes",
-      dlSub: "Every platform below ships in the latest GitHub release. Links always resolve to the newest release assets; verify your download with",
-      available: "Available",
-      macT: "macOS Server", macP: "Universal — Apple Silicon + Intel. The host every client connects to.", dlDmg: "Download .dmg",
-      linuxT: "Ubuntu / Debian Client", linuxP: "Native windows, tray icon and Hermes Spotlight on your desktop.", dlDeb: "Download .deb",
-      gnomeExtra: "+ Optional GNOME Spaces extension (.zip)",
-      winT: "Windows Client", winP: "Mac apps as native Windows windows, x64.", dlExe: "Download .exe",
-      androidT: "Android Client", androidP: "Your Mac apps on phone and tablet, over your LAN.", dlApk: "Download .apk",
-      iosT: "iOS / iPadOS Client", iosP: "Unsigned IPA for AltStore / Sideloadly. Not on the App Store yet — install it honestly, eyes open.", dlIpa: "Download .ipa",
-      sourceT: "Releases & Checksums", sourceP: "Full release history, changelogs, and official SHA-256 hashes on GitHub.", sourceSmall: "Release notes, checksums & third-party notices",
+      onGithub: "on GitHub",
+      stageAria: "Animation showing Hermes opening Xcode from a Mac as a native window on another computer with bidirectional files and clipboard",
+      stageCaption: "Search in Spotlight, click once, and the Mac window arrives on your screen with synced files and clipboard.",
+      featuresH2: "Individual windows, not a whole remote desktop.",
+      f1t: "Per-window native streaming",
+      f1p: "Each macOS app opens in its own native window with Retina 2x capture, crisp scaling, and bidirectional minimize, maximize, and resize.",
+      f2t: "Hermes Spotlight",
+      f2p: "launches Mac apps, local apps, URLs, calculator results, and terminal commands (Mac or client) from one fast launcher.",
+      f3t: "Shared clipboard",
+      f3p: "Copy text, screenshots, images, and files between Mac and client, with per-direction privacy toggles.",
+      f4t: "Direct file sharing",
+      f4p: "Drag and drop files between devices, with persistent transfer history and one-click folder open.",
+      f5t: "Auto-reconnect on LAN",
+      f5p: "Hermes discovers your Mac on your local network with zero setup and reconnects to your last server on launch.",
+      f6t: "Privacy and local network",
+      f6p: "Direct peer-to-peer streaming on your LAN. No cloud relays, no required accounts, and no telemetry during the Beta.",
+      howH2: "Three steps to your Mac on another device.",
+      s1t: "1. Install on Mac (Server)",
+      s1p: "Universal build for Apple Silicon and Intel. On first launch, grant Screen Recording and Accessibility in System Settings.",
+      s2t: "2. Install on your other device (Client)",
+      s2p: "Ubuntu/Debian, Windows, Android, or iOS/iPadOS via sideload. Clients find your Mac automatically on the local network.",
+      s3t: "3. Press Alt+Space and work",
+      s3p: "Pick any Mac app and it opens as a native window right beside your local apps.",
+      dlH2: "Download Hermes",
+      dlSub: "We detect your OS to show the exact installer you need first. Every Beta v0.x installer is free; from v1.0, a limited free tier and a full paid tier will launch.",
+      dlBridgeServer: "Your Mac (Server)",
+      dlBridgeClient: "Selected client",
+      dlPickLabel: "On a different device? Choose an OS:",
+      dlDetectedMsg: "We detected {os} on this device. The right installer is highlighted below.",
+      dlRoleHereServer: "Step 1 · This device is the Server",
+      dlRoleHereClient: "Step 1 · This device is the Client",
+      dlRoleOtherServer: "Step 2 · Also install on your Mac",
+      dlRoleOtherClient: "Step 2 · Pick where windows open",
+      dlSelectedTag: "Selected",
+      dlYourSystem: "Your system",
+      dlAvailable: "Free Beta",
+      dlSideload: "Sideload",
+      dlShaLabel: "Verify integrity:",
+      dlAllReleases: "Release history",
+      dlNotices: "Third-Party Notices",
+      dlSizePending: "Latest build available on GitHub Releases",
+      dlUnsigned: "Unsigned IPA",
+      dlOtherPickTitle: "Install the client on your other device",
+      dlOtherPickBody: "After opening Hermes on your Mac, pick Ubuntu, Windows, Android, or iOS above to grab the client app.",
+      dlMacNeedTitle: "And on your Mac, install the Server",
+      dlMacNeedBody: "Your Mac always hosts and sends windows. Without the server running there, clients have no apps to open.",
+      dlMacBtn: "Download macOS Server (.dmg)",
+      dlClientQuickBtn: "Pick Ubuntu (.deb)",
+      platformCopy: {
+        macos: {
+          title: "macOS Server (.dmg)",
+          body: "Universal build for Apple Silicon and Intel. The host that shares your Mac apps on the LAN.",
+          btn: "Download for macOS (.dmg)",
+          steps: [
+            "Open the .dmg and drag Hermes into Applications.",
+            "Grant Screen Recording and Accessibility on first run."
+          ]
+        },
+        linux: {
+          title: "Ubuntu / Debian Client (.deb)",
+          body: "Native windows, tray icon, and Hermes Spotlight built right into your Linux desktop.",
+          btn: "Download for Ubuntu (.deb)",
+          steps: [
+            "Install the .deb package via your software app or dpkg -i.",
+            "Open Hermes and connect to your Mac on the same network."
+          ],
+          extra: "+ Optional GNOME Spaces extension (.zip)"
+        },
+        windows: {
+          title: "Windows Client (.exe)",
+          body: "Mac apps as native Windows x64 windows, with tray icon and Alt+Space Spotlight.",
+          btn: "Download for Windows (.exe)",
+          steps: [
+            "Run the .exe installer and finish the wizard.",
+            "Hermes launches in the tray ready to discover your Mac."
+          ]
+        },
+        android: {
+          title: "Android Client (.apk)",
+          body: "Use your Mac apps on phone or tablet over your LAN, with automatic orientation fit.",
+          btn: "Download for Android (.apk)",
+          steps: [
+            "Open the .apk and allow external installation when prompted.",
+            "Connect on the same local network as your Mac."
+          ]
+        },
+        ios: {
+          title: "iOS / iPadOS Client (.ipa)",
+          body: "Unsigned package for sideloading with AltStore or Sideloadly (not yet on the App Store).",
+          btn: "Download for iOS (.ipa)",
+          steps: [
+            "Load the .ipa into AltStore or Sideloadly from your computer.",
+            "Trust the profile in Settings and connect over your LAN."
+          ]
+        }
+      },
       roadH2: "Where Hermes flies next.",
-      r1t: "Polish the bridge", r1p: "Latency, window chrome and reconnect hardening from real-world use.",
-      r2t: "Signed builds", r2p: "macOS notarization and signed installers, so first launch is boring.",
-      r3t: "More Linux packaging", r3p: ".rpm and friends beside the .deb.",
-      r4t: "Game mode", r4p: "Full-screen streaming for games, after the window bridge is proven.",
-      ecoEyebrow: "THEROVERSE ecosystem", ecoH2: "Hermes is one piece of a larger universe.",
-      ecoP: "In THEROVERSE, every product has its place and solves one part of the journey. Hermes is the messenger: it crosses your local network and carries your Mac windows wherever you are. Meet the other pieces of this ecosystem.",
-      ecoButton: "Explore THEROVERSE", ecoHere: "You are here", ecoOpen: "Zero cloud", ecoLocal: "Local first", ecoCraft: "Built to last",
-      authorYears: "years", authorBuilding: "building software", authorEyebrow: "Code born from real experience",
-      authorH2: "Built by someone who lives between two systems.", authorBioBefore: "I'm ",
-      authorBioAfter: ", a senior software architect and DevOps Engineer. I work with TypeScript, Python, Kubernetes and AI applied to real products — from code to delivery culture.",
-      authorStory: "Hermes was born from the same drive to remove friction that powers THEROVERSE — aimed at the border between the Mac and everything else. Instead of switching machines to use an app, the messenger crosses your local network and brings the window to you.",
+      r1t: "Polish the bridge",
+      r1p: "Latency, window chrome, clipboard, and reconnect hardening from real-world use.",
+      r2t: "Signed builds",
+      r2p: "macOS notarization and signed installers so first launch has no scary warnings.",
+      r3t: "More Linux packages",
+      r3p: ".rpm packaging and other distros alongside .deb.",
+      r4t: "v1.0 launch (freemium)",
+      r4p: "Limited free tier stays available, joined by a paid tier with all advanced features.",
+      ecoH2: "Hermes is one piece of a larger universe.",
+      ecoP: "In THEROVERSE, every product solves a practical part of the journey. Hermes is the messenger that carries your Mac windows across your local network.",
+      ecoButton: "Explore THEROVERSE",
+      authorYears: "years",
+      authorBuilding: "building software",
+      authorH2: "Built by someone who lives between two systems.",
+      authorBioBefore: "I'm ",
+      authorBioAfter: ", a senior software architect and DevOps Engineer working with TypeScript, Python, Kubernetes, and applied AI, from code to delivery culture.",
+      authorStory: "Hermes started from the drive to remove friction between macOS and everything else. Instead of switching machines for one app, the window comes to you.",
       authorPortfolio: "Résumé & portfolio",
-      navSupport: "Support", supportEyebrow: "Support the project", supportH2: "Support Hermes ☕",
-      supportP: "Hermes is free and built by one person. If it helped you use your Mac apps wherever you are, you can support the project with a Pix payment of any amount — only if you want to, no obligation at all. (Pix is Brazil's instant payment system.)",
-      supportHow: "Point your banking app's camera at the QR code, or use the Pix copy-and-paste code:",
-      supportCopy: "Copy Pix code", supportCopied: "Pix code copied!", supportCopyFail: "Select the code above and copy it",
-      supportKey: "Random Pix key:", supportThanks: "You choose the amount in your banking app. Thank you!",
-      supportQrAlt: "Pix QR code to support Hermes",
-      navCommunity: "Community", navStar: "Star", starAria: "Star Hermes on GitHub",
-      starButton: "Star on GitHub", starNote: "It's free, takes 5 seconds and helps more people find Hermes.",
-      communityEyebrow: "Community", communityH2: "Help Hermes fly further.",
-      starH3: "Leave a star on GitHub",
-      starP: "Stars are the signal GitHub uses to show a project to more developers. If Hermes helped you — or you want to see it grow — star the repository. It's the fastest support there is.",
+      communityH2: "Help Hermes fly further.",
+      starH3: "Star on GitHub",
+      starP: "Stars help more developers discover Hermes and follow every public release.",
+      starButton: "Star on GitHub",
       starSmall: "use-hermes/use-hermes.github.io · official releases",
-      newsH3: "Get Hermes news by email",
-      newsP: "One email only when a new feature or an important Hermes release ships. No spam, we never sell your address, unsubscribe anytime.",
-      newsEmailLabel: "Your email", newsPlaceholder: "you@example.com", newsButton: "Sign me up",
-      newsSmall: "Sign-ups are stored in the project's Firebase, only to send Hermes news.",
-      newsFooter: "Newsletter", newsInvalid: "Check your email and try again.",
-      newsSending: "Signing you up…", newsOk: "Done! You'll get Hermes news by email. ★",
-      newsAlready: "That email is already signed up. Thank you!",
-      newsError: "Couldn't sign you up right now. Please try again in a moment.",
-      newsSoon: "Sign-ups are almost ready. Meanwhile, star Hermes on GitHub to follow the news.",
-      releases: "Releases", license: "Third-Party Notices", footerBefore: "Built by ", footerAfter: ". Your Mac, in every window.",
-      unsigned: "unsigned", yourSystem: "Your system",
-      detected: "We detected {os} on this device — the main button already downloads the right build. Other platforms are right below.",
-      primary: { macos: "Download macOS Server (.dmg)", linux: "Download for Ubuntu (.deb)", windows: "Download for Windows (.exe)", android: "Download for Android (.apk)", ios: "Download for iOS (.ipa)" },
-      secondaryMac: "Download macOS Server (.dmg)", secondaryLinux: "Download for Ubuntu (.deb)"
+      newsH3: "Get updates by email",
+      newsP: "One email only when a major feature or notice lands, including the v1.0 launch. No spam.",
+      newsEmailLabel: "Your email",
+      newsPlaceholder: "you@example.com",
+      newsButton: "Sign me up",
+      newsSmallBefore: "Optional sign-up stored by the project service. Read our ",
+      newsPrivacyLink: "Privacy Policy",
+      newsSmallAfter: ".",
+      newsFooter: "Newsletter",
+      newsInvalid: "Check your email and try again.",
+      newsSending: "Signing you up...",
+      newsOk: "Done! You will receive Hermes updates by email.",
+      newsAlready: "That email is already subscribed. Thank you!",
+      newsError: "Could not subscribe right now. Please try again shortly.",
+      newsSoon: "Sign-ups are almost ready. Meanwhile, star Hermes on GitHub.",
+      supportH2: "Support Hermes",
+      supportP: "Hermes is free during Beta v0.x and will keep a limited free tier after v1.0 (alongside a full paid tier). If the app helps you today, you can leave a voluntary Pix tip of any amount. Pix is a spontaneous donation and is not an advance license purchase.",
+      supportHow: "Scan the QR code with your banking app or copy the Pix code:",
+      supportCopy: "Copy Pix code",
+      supportCopied: "Pix code copied!",
+      supportCopyFail: "Select the code above and copy it",
+      supportKey: "Random Pix key:",
+      supportThanks: "You pick the amount in your banking app. Thank you!",
+      supportQrAlt: "Pix QR code to support Hermes",
+      privacy: "Privacy",
+      terms: "Terms of Use",
+      releases: "Releases",
+      license: "Third-Party Notices",
+      footerBefore: "Built by ",
+      footerAfter: ". Your Mac, in every window.",
+      primaryHero: {
+        macos: "Download macOS Server (.dmg)",
+        linux: "Download for Ubuntu (.deb)",
+        windows: "Download for Windows (.exe)",
+        android: "Download for Android (.apk)",
+        ios: "Download for iOS (.ipa)"
+      },
+      secondaryMac: "Download macOS Server (.dmg)",
+      secondaryLinux: "Download for Ubuntu (.deb)"
     },
     es: {
-      title: "Hermes — Ejecuta las apps de tu Mac en cualquier lugar. Como si fueran nativas.",
-      description: "Hermes transmite ventanas individuales de macOS a Ubuntu, Windows, Android e iOS como ventanas nativas locales. Gratis, privado y solo en tu red local.",
-      brandHome: "Inicio de Hermes", langLabel: "Idioma",
-      navFeatures: "Funciones", navHow: "Cómo funciona", navDownload: "Descargar",
-      badge: "Gratis · Red local · Servidor macOS + clientes nativos",
-      h1a: "Ejecuta las apps de tu Mac en cualquier lugar.", h1b: "Como si fueran nativas.",
-      sub: "Hermes transmite ventanas individuales de macOS con nitidez Retina, controles de ventana nativos, portapapeles compartido y apertura instantánea con Spotlight — sin sesiones remotas torpes de escritorio completo.",
+      title: "Hermes: ejecuta las apps de tu Mac en cualquier lugar, como ventanas nativas",
+      description: "Hermes transmite ventanas individuales de macOS a Ubuntu, Windows, Android e iOS en tu red local. Beta gratuita (v0.x); modelo freemium desde la v1.0.",
+      brandHome: "Inicio de Hermes",
+      langLabel: "Idioma",
+      navFeatures: "Funciones",
+      navHow: "Cómo funciona",
+      navDownload: "Descargar",
+      navCommunity: "Comunidad",
+      navSupport: "Apoyar",
+      navStar: "Estrella",
+      starAria: "Dejar una estrella en GitHub",
+      badge: "Beta gratuita (v0.x) · Freemium desde v1.0 · Red local",
+      h1a: "Ejecuta las apps de tu Mac en cualquier lugar.",
+      h1b: "Como si fueran nativas.",
+      sub: "Hermes transmite ventanas individuales de macOS con nitidez Retina, controles nativos, portapapeles compartido y apertura rápida con Spotlight. Sin sesiones torpes de escritorio completo.",
+      betaStrong: "Fase Beta (v0.x):",
+      betaText: "todas las funciones están disponibles gratis durante el desarrollo. Desde la v1.0 habrá una versión gratuita con funciones limitadas y una versión de pago completa.",
+      betaTerms: "Leer Términos de Uso",
       heroNote: "Una sola app, rol automático: macOS siempre es el servidor, cualquier otro dispositivo es cliente. Última versión",
-      onGithub: "en GitHub", showcaseLabel: "Hermes ejecutando apps de macOS como ventanas nativas de Ubuntu",
-      activities: "Actividades", xcodeFoot: "Ventana de macOS · controles nativos de Ubuntu · Retina 2x",
-      safariP: "Tu Mac, en cada ventana.", connected: "● Conectado · LAN · 4 ms",
-      spotLabel: "Ejemplo de búsqueda de Hermes Spotlight", spotXcode: "App del Mac · se abre como ventana nativa",
-      macApp: "App del Mac", files: "Archivos", localApp: "App local de Ubuntu", calculator: "Calculadora",
-      spotFoot: "Hermes Spotlight — apps del Mac + locales, un solo lanzador",
-      featuresEyebrow: "Funciones principales", featuresH2: "Ventanas, no escritorios.",
-      f1t: "Transmisión nativa por ventana", f1p: "Cada app de macOS se abre en su propia ventana nativa, con captura Retina 2x, escala nítida y minimizar, maximizar y redimensionar en ambos sentidos.",
-      f2p: "abre apps del Mac, apps locales, URLs, resultados de calculadora y comandos desde un lanzador nativo rápido.",
-      f3t: "Portapapeles compartido", f3p: "Copia texto, capturas, imágenes y archivos entre el Mac y el cliente, con controles de privacidad por dirección.",
-      f4t: "Compartir archivos directamente", f4p: "Arrastra y suelta archivos entre dispositivos, con historial persistente de transferencias y apertura de la carpeta en un clic.",
-      f5t: "Reconexión automática, LAN sin configuración", f5p: "Hermes descubre tu Mac en la red local y se reconecta a tu último servidor al abrir.",
-      f6t: "Privacidad y red local", f6p: "Transmisión directa punto a punto en tu LAN. Sin relés en la nube, sin cuentas ni telemetría — tus datos siempre se quedan en tu red.",
-      howEyebrow: "Cómo funciona", howH2: "Tres pasos hasta tu Mac, en todas partes.",
-      s1t: "Instala Hermes en macOS", s1p: "Versión universal para Apple Silicon e Intel. En la primera apertura, concede Grabación de pantalla y Accesibilidad en Ajustes del Sistema → Privacidad y seguridad.",
-      s2t: "Instala Hermes en tu dispositivo", s2p: "Ubuntu/Debian, Windows, Android o iOS/iPadOS mediante sideload. El rol es automático — los clientes encuentran tu Mac en la LAN.",
-      s3t: "Pulsa Alt+Space", s3p: "Abre cualquier app del Mac directo en tu flujo, como ventana nativa junto a tus apps locales.",
-      dlEyebrow: "Plataformas y descargas", dlH2: "Descarga Hermes",
-      dlSub: "Todas las plataformas siguientes salen en la última release de GitHub. Los enlaces siempre apuntan a los archivos de la versión más nueva; verifica tu descarga con",
-      available: "Disponible",
-      macT: "Servidor macOS", macP: "Universal — Apple Silicon + Intel. El anfitrión al que se conecta cada cliente.", dlDmg: "Descargar .dmg",
-      linuxT: "Cliente Ubuntu / Debian", linuxP: "Ventanas nativas, icono en la bandeja y Hermes Spotlight en tu escritorio.", dlDeb: "Descargar .deb",
-      gnomeExtra: "+ Extensión GNOME Spaces opcional (.zip)",
-      winT: "Cliente Windows", winP: "Apps del Mac como ventanas nativas de Windows, x64.", dlExe: "Descargar .exe",
-      androidT: "Cliente Android", androidP: "Tus apps del Mac en el teléfono y la tablet, por tu LAN.", dlApk: "Descargar .apk",
-      iosT: "Cliente iOS / iPadOS", iosP: "IPA sin firmar para AltStore / Sideloadly. Aún no está en la App Store — instálalo con los ojos abiertos.", dlIpa: "Descargar .ipa",
-      sourceT: "Versiones y Checksums", sourceP: "Historial completo de releases, notas de versión y hashes SHA-256 oficiales en GitHub.", sourceSmall: "Notas de la versión, checksums y avisos de licencia",
+      onGithub: "en GitHub",
+      stageAria: "Animación de Hermes abriendo Xcode desde un Mac como ventana nativa en otro equipo con archivos y portapapeles bidireccionales",
+      stageCaption: "Busca en Spotlight, haz clic y la ventana del Mac llega a tu pantalla con archivos y portapapeles sincronizados.",
+      featuresH2: "Ventanas individuales, no un escritorio remoto completo.",
+      f1t: "Transmisión nativa por ventana",
+      f1p: "Cada app de macOS abre en su propia ventana nativa con captura Retina 2x, escala nítida y minimizar, maximizar y redimensionar en ambos sentidos.",
+      f2t: "Hermes Spotlight",
+      f2p: "abre apps del Mac, apps locales, URLs, calculadora y comandos de terminal (Mac o cliente) desde un lanzador rápido.",
+      f3t: "Portapapeles compartido",
+      f3p: "Copia texto, capturas, imágenes y archivos entre el Mac y el cliente, con controles de privacidad por dirección.",
+      f4t: "Compartir archivos directamente",
+      f4p: "Arrastra y suelta archivos entre dispositivos, con historial persistente y apertura de carpeta en un clic.",
+      f5t: "Reconexión automática en LAN",
+      f5p: "Hermes encuentra tu Mac en la red local sin configuración compleja y se reconecta al último servidor al abrir.",
+      f6t: "Privacidad y red local",
+      f6p: "Transmisión directa punto a punto en tu LAN. Sin relés en la nube, sin cuentas obligatorias y sin telemetría en la Beta.",
+      howH2: "Tres pasos hasta tu Mac en otro dispositivo.",
+      s1t: "1. Instala en el Mac (Servidor)",
+      s1p: "Versión universal para Apple Silicon e Intel. En el primer inicio, autoriza Grabación de pantalla y Accesibilidad en Ajustes.",
+      s2t: "2. Instala en el otro dispositivo (Cliente)",
+      s2p: "Ubuntu/Debian, Windows, Android o iOS/iPadOS mediante sideload. Los clientes encuentran tu Mac automáticamente en la LAN.",
+      s3t: "3. Pulsa Alt+Space y trabaja",
+      s3p: "Elige cualquier app del Mac y se abrirá como ventana nativa junto a tus programas locales.",
+      dlH2: "Descarga Hermes",
+      dlSub: "Detectamos tu sistema para mostrarte exactamente qué instalar primero. Todos los instaladores de la Beta v0.x son gratuitos; desde la v1.0 habrá plan gratuito limitado y versión de pago.",
+      dlBridgeServer: "Tu Mac (Servidor)",
+      dlBridgeClient: "Cliente seleccionado",
+      dlPickLabel: "¿Usas otro dispositivo? Elige el sistema:",
+      dlDetectedMsg: "Detectamos {os} en este dispositivo. El instalador adecuado está destacado abajo.",
+      dlRoleHereServer: "Paso 1 · Este equipo es el Servidor",
+      dlRoleHereClient: "Paso 1 · Este equipo es el Cliente",
+      dlRoleOtherServer: "Paso 2 · Instala también en tu Mac",
+      dlRoleOtherClient: "Paso 2 · Elige dónde recibir las ventanas",
+      dlSelectedTag: "Seleccionado",
+      dlYourSystem: "Tu sistema",
+      dlAvailable: "Beta gratuita",
+      dlSideload: "Sideload",
+      dlShaLabel: "Verificar integridad:",
+      dlAllReleases: "Historial de releases",
+      dlNotices: "Avisos de licencia",
+      dlSizePending: "Última versión disponible en GitHub Releases",
+      dlUnsigned: "IPA sin firmar",
+      dlOtherPickTitle: "Instala el cliente en el otro dispositivo",
+      dlOtherPickBody: "Después de abrir Hermes en el Mac, elige arriba Ubuntu, Windows, Android o iOS para bajar la app cliente.",
+      dlMacNeedTitle: "Y en tu Mac, instala el Servidor",
+      dlMacNeedBody: "El Mac siempre envía las ventanas. Sin el servidor allí, el cliente no tendrá apps para abrir.",
+      dlMacBtn: "Descargar Servidor macOS (.dmg)",
+      dlClientQuickBtn: "Elegir Ubuntu (.deb)",
+      platformCopy: {
+        macos: {
+          title: "Servidor macOS (.dmg)",
+          body: "Versión universal para Apple Silicon e Intel. El anfitrión que comparte tus apps del Mac en la LAN.",
+          btn: "Descargar para macOS (.dmg)",
+          steps: [
+            "Abre el .dmg y arrastra Hermes a Aplicaciones.",
+            "Concede Grabación de pantalla y Accesibilidad en el primer inicio."
+          ]
+        },
+        linux: {
+          title: "Cliente Ubuntu / Debian (.deb)",
+          body: "Ventanas nativas, icono en la bandeja y Hermes Spotlight integrado en tu escritorio Linux.",
+          btn: "Descargar para Ubuntu (.deb)",
+          steps: [
+            "Instala el paquete .deb con la tienda o dpkg -i.",
+            "Abre Hermes y conéctate a tu Mac en la misma red local."
+          ],
+          extra: "+ Extensión GNOME Spaces opcional (.zip)"
+        },
+        windows: {
+          title: "Cliente Windows (.exe)",
+          body: "Apps del Mac como ventanas nativas de Windows x64, con bandeja y Spotlight en Alt+Space.",
+          btn: "Descargar para Windows (.exe)",
+          steps: [
+            "Ejecuta el instalador .exe y completa el asistente.",
+            "Hermes inicia en la bandeja listo para encontrar tu Mac."
+          ]
+        },
+        android: {
+          title: "Cliente Android (.apk)",
+          body: "Usa tus apps del Mac en teléfono o tablet por tu LAN, con ajuste automático de orientación.",
+          btn: "Descargar para Android (.apk)",
+          steps: [
+            "Abre el .apk y permite la instalación externa cuando se solicite.",
+            "Conéctate a la misma red local que tu Mac."
+          ]
+        },
+        ios: {
+          title: "Cliente iOS / iPadOS (.ipa)",
+          body: "Paquete sin firmar para sideload con AltStore o Sideloadly (aún fuera de la App Store).",
+          btn: "Descargar para iOS (.ipa)",
+          steps: [
+            "Carga el archivo .ipa en AltStore o Sideloadly.",
+            "Confía en el perfil en Ajustes y conéctate a tu LAN."
+          ]
+        }
+      },
       roadH2: "Hacia dónde vuela Hermes ahora.",
-      r1t: "Pulir el puente", r1p: "Latencia, marco de las ventanas y reconexión reforzados por el uso real.",
-      r2t: "Versiones firmadas", r2p: "Notarización en macOS e instaladores firmados, para que la primera apertura sea aburrida.",
-      r3t: "Más paquetes Linux", r3p: ".rpm y compañía junto al .deb.",
-      r4t: "Modo juego", r4p: "Transmisión en pantalla completa para juegos, después de probar el puente de ventanas.",
-      ecoEyebrow: "Ecosistema THEROVERSE", ecoH2: "Hermes es una pieza de un universo mayor.",
-      ecoP: "En THEROVERSE, cada producto ocupa su lugar y resuelve una parte del camino. Hermes es el mensajero: cruza tu red local y lleva las ventanas de tu Mac a donde estés. Conoce las demás piezas de este ecosistema.",
-      ecoButton: "Explorar THEROVERSE", ecoHere: "Estás aquí", ecoOpen: "Sin nube", ecoLocal: "Local primero", ecoCraft: "Hecho para durar",
-      authorYears: "años", authorBuilding: "construyendo software", authorEyebrow: "Código nacido de experiencia real",
-      authorH2: "Construido por quien vive entre dos sistemas.", authorBioBefore: "Soy ",
-      authorBioAfter: ", arquitecto de software sénior y DevOps Engineer. Trabajo con TypeScript, Python, Kubernetes e IA aplicada a productos reales — del código a la cultura de entrega.",
-      authorStory: "Hermes nació del mismo impulso de eliminar fricción que mueve a THEROVERSE — apuntado a la frontera entre el Mac y todo lo demás. En vez de cambiar de máquina para usar una app, el mensajero cruza tu red local y trae la ventana hasta ti.",
+      r1t: "Pulir el puente",
+      r1p: "Latencia, marco de ventanas, portapapeles y reconexión reforzados por el uso real.",
+      r2t: "Versiones firmadas",
+      r2p: "Notarización en macOS e instaladores firmados para eliminar avisos del sistema.",
+      r3t: "Más paquetes Linux",
+      r3p: "Paquetes .rpm y otras distribuciones junto al .deb.",
+      r4t: "Lanzamiento v1.0 (freemium)",
+      r4p: "Se mantiene un plan gratuito limitado junto a un plan de pago con todas las funciones avanzadas.",
+      ecoH2: "Hermes es una pieza de un universo mayor.",
+      ecoP: "En THEROVERSE cada producto resuelve una parte real del camino. Hermes es el mensajero que lleva las ventanas de tu Mac por tu red local.",
+      ecoButton: "Explorar THEROVERSE",
+      authorYears: "años",
+      authorBuilding: "construyendo software",
+      authorH2: "Construido por quien vive entre dos sistemas.",
+      authorBioBefore: "Soy ",
+      authorBioAfter: ", arquitecto de software sénior y DevOps Engineer. Trabajo con TypeScript, Python, Kubernetes e IA aplicada a productos reales.",
+      authorStory: "Hermes nació para eliminar fricción entre macOS y el resto de tus equipos. En vez de cambiar de máquina, la ventana llega hasta ti.",
       authorPortfolio: "Currículum y portafolio",
-      navSupport: "Apoyar", supportEyebrow: "Apoya el proyecto", supportH2: "Apoya a Hermes ☕",
-      supportP: "Hermes es gratuito y está hecho por una sola persona. Si te ayudó a usar las apps de tu Mac estés donde estés, puedes apoyar el proyecto con un Pix de cualquier valor — solo si quieres, sin ninguna obligación. (Pix es el sistema de pagos instantáneos de Brasil.)",
-      supportHow: "Apunta la cámara de la app de tu banco al código QR o usa el código Pix para copiar y pegar:",
-      supportCopy: "Copiar código Pix", supportCopied: "¡Código Pix copiado!", supportCopyFail: "Selecciona el código de arriba y cópialo",
-      supportKey: "Clave Pix aleatoria:", supportThanks: "Tú eliges el valor en la app de tu banco. ¡Gracias!",
-      supportQrAlt: "Código QR Pix para apoyar a Hermes",
-      navCommunity: "Comunidad", navStar: "Estrella", starAria: "Dejar una estrella en GitHub",
-      starButton: "Dejar una estrella en GitHub", starNote: "Es gratis, toma 5 segundos y ayuda a que más gente encuentre Hermes.",
-      communityEyebrow: "Comunidad", communityH2: "Ayuda a Hermes a volar más lejos.",
+      communityH2: "Ayuda a Hermes a volar más lejos.",
       starH3: "Deja una estrella en GitHub",
-      starP: "Las estrellas son la señal que GitHub usa para mostrar un proyecto a más desarrolladores. Si Hermes te ayudó — o quieres verlo crecer — marca el repositorio como favorito. Es el apoyo más rápido que existe.",
+      starP: "Las estrellas ayudan a que más desarrolladores descubran Hermes y sigan cada nueva versión.",
+      starButton: "Dejar una estrella en GitHub",
       starSmall: "use-hermes/use-hermes.github.io · releases oficiales",
-      newsH3: "Recibe las novedades por correo",
-      newsP: "Un correo solo cuando salga una función nueva o una versión importante de Hermes. Sin spam, sin vender tu dirección, cancela cuando quieras.",
-      newsEmailLabel: "Tu correo", newsPlaceholder: "tu@ejemplo.com", newsButton: "Quiero recibirlo",
-      newsSmall: "El registro se guarda en el Firebase del proyecto, solo para enviar las novedades de Hermes.",
-      newsFooter: "Newsletter", newsInvalid: "Revisa tu correo e inténtalo de nuevo.",
-      newsSending: "Registrando…", newsOk: "¡Listo! Recibirás las novedades de Hermes. ★",
+      newsH3: "Recibe novedades por correo",
+      newsP: "Un correo solo cuando salga una función nueva o aviso importante, incluida la v1.0. Sin spam.",
+      newsEmailLabel: "Tu correo",
+      newsPlaceholder: "tu@ejemplo.com",
+      newsButton: "Quiero recibirlo",
+      newsSmallBefore: "Registro opcional guardado por el servicio del proyecto. Lee nuestra ",
+      newsPrivacyLink: "Política de Privacidad",
+      newsSmallAfter: ".",
+      newsFooter: "Newsletter",
+      newsInvalid: "Revisa tu correo e inténtalo de nuevo.",
+      newsSending: "Registrando...",
+      newsOk: "¡Listo! Recibirás las novedades de Hermes.",
       newsAlready: "Ese correo ya está registrado. ¡Gracias!",
       newsError: "No pude registrarte ahora. Inténtalo de nuevo en unos instantes.",
-      newsSoon: "El registro está casi listo. Mientras tanto, deja la estrella en GitHub para seguir las novedades.",
-      releases: "Versiones", license: "Avisos de licencia", footerBefore: "Hecho por ", footerAfter: ". Tu Mac, en cada ventana.",
-      unsigned: "sin firmar", yourSystem: "Tu sistema",
-      detected: "Detectamos {os} en este dispositivo — el botón principal ya descarga la versión correcta. Las demás plataformas están justo abajo.",
-      primary: { macos: "Descargar servidor macOS (.dmg)", linux: "Descargar para Ubuntu (.deb)", windows: "Descargar para Windows (.exe)", android: "Descargar para Android (.apk)", ios: "Descargar para iOS (.ipa)" },
-      secondaryMac: "Descargar servidor macOS (.dmg)", secondaryLinux: "Descargar para Ubuntu (.deb)"
+      newsSoon: "El registro está casi listo. Mientras tanto, deja una estrella en GitHub.",
+      supportH2: "Apoya a Hermes",
+      supportP: "Hermes es gratuito durante la Beta v0.x y mantendrá una versión gratuita limitada tras la v1.0 (junto a un plan de pago completo). Si te ayuda hoy, puedes apoyar el desarrollo con un Pix voluntario. Pix es una donación espontánea y no equivale a una compra anticipada de licencia.",
+      supportHow: "Escanea el QR con la app de tu banco o copia el código Pix:",
+      supportCopy: "Copiar código Pix",
+      supportCopied: "¡Código Pix copiado!",
+      supportCopyFail: "Selecciona el código de arriba y cópialo",
+      supportKey: "Clave Pix aleatoria:",
+      supportThanks: "Tú eliges el valor en la app de tu banco. ¡Gracias!",
+      supportQrAlt: "Código QR Pix para apoyar a Hermes",
+      privacy: "Privacidad",
+      terms: "Términos de Uso",
+      releases: "Versiones",
+      license: "Avisos de licencia",
+      footerBefore: "Hecho por ",
+      footerAfter: ". Tu Mac, en cada ventana.",
+      primaryHero: {
+        macos: "Descargar Servidor macOS (.dmg)",
+        linux: "Descargar para Ubuntu (.deb)",
+        windows: "Descargar para Windows (.exe)",
+        android: "Descargar para Android (.apk)",
+        ios: "Descargar para iOS (.ipa)"
+      },
+      secondaryMac: "Descargar Servidor macOS (.dmg)",
+      secondaryLinux: "Descargar para Ubuntu (.deb)"
     }
   };
 
-  // ---- visitor OS detection (primary download) ----
   function detectOS() {
     var ua = navigator.userAgent || "";
     var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-    var touchMac = /Mac/.test(platform) && navigator.maxTouchPoints > 1; // iPadOS reports as Mac
+    var touchMac = /Mac/.test(platform) && navigator.maxTouchPoints > 1;
     if (/Android/i.test(ua)) return "android";
     if (/iPhone|iPad|iPod/i.test(ua) || touchMac) return "ios";
     if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
@@ -248,13 +567,13 @@
     if (/Linux|X11/i.test(platform) || /Linux/i.test(ua)) return "linux";
     return null;
   }
-  var OS = detectOS();
-  var OS_NAME = { macos: "macOS", linux: "Ubuntu/Linux", windows: "Windows", android: "Android", ios: "iOS" };
-  var OS_ASSET = { macos: "dmg", linux: "deb", windows: "exe", android: "apk", ios: "ipa" };
 
-  var assetUrls = {};   // key -> latest release download URL
-  var assetFiles = {};  // key -> {name, size}
-  var lang = "pt-BR";
+  var OS_NAME = { macos: "macOS", linux: "Ubuntu/Linux", windows: "Windows", android: "Android", ios: "iOS" };
+  var detectedOs = detectOS();
+  var selectedOs = detectedOs || "linux";
+  var lang = window.HermesI18n.initialLang();
+  var assetUrls = {};
+  var assetFiles = {};
 
   function humanSize(bytes) {
     if (!bytes) return "";
@@ -262,96 +581,162 @@
     return mb >= 1 ? mb.toFixed(1) + " MB" : Math.round(bytes / 1024) + " KB";
   }
 
-  function applyDownloads() {
-    document.querySelectorAll("[data-asset]").forEach(function (el) {
-      var url = assetUrls[el.getAttribute("data-asset")];
-      el.href = url || LATEST; // never a pinned old version
+  function renderDownloadWizard() {
+    var t = I18N[lang];
+    var meta = PLATFORMS[selectedOs] || PLATFORMS.linux;
+    var pCopy = t.platformCopy[selectedOs];
+    var isIos = selectedOs === "ios";
+    var isDetected = detectedOs === selectedOs;
+
+    document.querySelectorAll(".os-tab").forEach(function (tab) {
+      var osKey = tab.getAttribute("data-os-tab");
+      tab.setAttribute("aria-selected", osKey === selectedOs ? "true" : "false");
+      var dot = tab.querySelector(".tab-dot");
+      if (dot) dot.hidden = osKey !== detectedOs;
     });
-    document.querySelectorAll("[data-file]").forEach(function (el) {
-      var f = assetFiles[el.getAttribute("data-file")];
-      if (!f) { el.textContent = ""; return; }
-      var suffix = el.getAttribute("data-file") === "ipa" ? " · " + I18N[lang].unsigned : "";
-      el.textContent = f.name + " · " + humanSize(f.size) + suffix;
-    });
-    var primary = document.getElementById("primary-download");
-    var secondary = document.getElementById("secondary-download");
-    var nav = document.getElementById("nav-download");
-    if (OS) {
-      primary.setAttribute("data-asset", OS_ASSET[OS]);
-      primary.href = assetUrls[OS_ASSET[OS]] || LATEST;
-      nav.setAttribute("data-asset", OS_ASSET[OS]);
-      nav.href = assetUrls[OS_ASSET[OS]] || LATEST;
-      var secondaryKey = OS === "macos" ? "deb" : "dmg";
-      secondary.setAttribute("data-asset", secondaryKey);
-      secondary.href = assetUrls[secondaryKey] || LATEST;
-      document.getElementById("primary-label").textContent = I18N[lang].primary[OS];
-      document.getElementById("secondary-label").textContent =
-        OS === "macos" ? I18N[lang].secondaryLinux : I18N[lang].secondaryMac;
-      var note = document.getElementById("detected-note");
-      note.textContent = I18N[lang].detected.replace("{os}", OS_NAME[OS]);
-      note.hidden = false;
-      document.querySelectorAll("[data-platform]").forEach(function (card) {
-        var mine = card.getAttribute("data-platform") === OS;
-        card.classList.toggle("detected", mine);
-        var badge = card.querySelector(".your-system");
-        if (mine && !badge) {
-          badge = document.createElement("span");
-          badge.className = "pill your-system";
-          card.querySelector("header").appendChild(badge);
-        }
-        if (badge) { badge.textContent = I18N[lang].yourSystem; badge.hidden = !mine; }
+
+    var bridgeClientLabel = document.getElementById("bridge-client-label");
+    if (bridgeClientLabel) {
+      bridgeClientLabel.textContent = selectedOs === "macos" ? t.dlBridgeClient : OS_NAME[selectedOs] || meta.icon;
+    }
+
+    var roleEl = document.getElementById("dl-primary-role");
+    var pillEl = document.getElementById("dl-primary-pill");
+    var titleEl = document.getElementById("dl-primary-title");
+    var bodyEl = document.getElementById("dl-primary-body");
+    var stepsEl = document.getElementById("dl-primary-steps");
+    var btnEl = document.getElementById("dl-primary-btn");
+    var fileEl = document.getElementById("dl-primary-file");
+    var extraEl = document.getElementById("dl-primary-extra");
+
+    if (roleEl) roleEl.textContent = meta.role === "server" ? t.dlRoleHereServer : t.dlRoleHereClient;
+    if (pillEl) {
+      pillEl.textContent = isIos ? t.dlSideload : (isDetected ? t.dlYourSystem + " · " + t.dlAvailable : t.dlAvailable);
+      pillEl.className = "pill " + (isIos ? "warn" : (isDetected ? "your-system" : "ok"));
+    }
+    if (titleEl) titleEl.textContent = pCopy.title;
+    if (bodyEl) bodyEl.textContent = pCopy.body;
+    if (stepsEl) {
+      stepsEl.innerHTML = "";
+      (pCopy.steps || []).forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        stepsEl.appendChild(li);
       });
+    }
+    if (btnEl) {
+      btnEl.textContent = pCopy.btn;
+      btnEl.href = assetUrls[meta.asset] || LATEST;
+    }
+    if (fileEl) {
+      var f = assetFiles[meta.asset];
+      if (f) {
+        fileEl.textContent = f.name + " · " + humanSize(f.size) + (isIos ? " · " + t.dlUnsigned : "");
+      } else {
+        fileEl.textContent = t.dlSizePending;
+      }
+    }
+    if (extraEl) {
+      if (pCopy.extra) {
+        extraEl.textContent = pCopy.extra;
+        extraEl.href = assetUrls.gnome || LATEST;
+        extraEl.hidden = false;
+      } else {
+        extraEl.hidden = true;
+      }
+    }
+
+    var compRole = document.getElementById("dl-comp-role");
+    var compTitle = document.getElementById("dl-comp-title");
+    var compBody = document.getElementById("dl-comp-body");
+    var compBtn = document.getElementById("dl-comp-btn");
+    var compFile = document.getElementById("dl-comp-file");
+
+    if (selectedOs === "macos") {
+      if (compRole) compRole.textContent = t.dlRoleOtherClient;
+      if (compTitle) compTitle.textContent = t.dlOtherPickTitle;
+      if (compBody) compBody.textContent = t.dlOtherPickBody;
+      if (compBtn) {
+        compBtn.textContent = t.dlClientQuickBtn;
+        compBtn.href = "#download";
+        compBtn.setAttribute("data-switch-os", "linux");
+      }
+      if (compFile) compFile.textContent = "";
+    } else {
+      if (compRole) compRole.textContent = t.dlRoleOtherServer;
+      if (compTitle) compTitle.textContent = t.dlMacNeedTitle;
+      if (compBody) compBody.textContent = t.dlMacNeedBody;
+      if (compBtn) {
+        compBtn.textContent = t.dlMacBtn;
+        compBtn.href = assetUrls.dmg || LATEST;
+        compBtn.removeAttribute("data-switch-os");
+      }
+      if (compFile) {
+        var dm = assetFiles.dmg;
+        compFile.textContent = dm ? dm.name + " · " + humanSize(dm.size) : t.dlSizePending;
+      }
     }
   }
 
-  function setLang(next) {
-    if (!I18N[next]) next = "pt-BR";
-    lang = next;
+  function applyHeroButtons() {
     var t = I18N[lang];
-    document.documentElement.lang = lang;
-    document.title = t.title;
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", t.description);
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = t[el.getAttribute("data-i18n")];
-      if (typeof v === "string") el.textContent = v;
+    var heroOs = detectedOs || "linux";
+    var heroMeta = PLATFORMS[heroOs];
+    var primary = document.getElementById("primary-download");
+    var secondary = document.getElementById("secondary-download");
+    var nav = document.getElementById("nav-download");
+    if (primary) {
+      primary.href = assetUrls[heroMeta.asset] || LATEST;
+      var pl = document.getElementById("primary-label");
+      if (pl) pl.textContent = t.primaryHero[heroOs];
+    }
+    if (nav) nav.href = assetUrls[heroMeta.asset] || LATEST;
+    if (secondary) {
+      var secKey = heroOs === "macos" ? "deb" : "dmg";
+      secondary.href = assetUrls[secKey] || LATEST;
+      var sl = document.getElementById("secondary-label");
+      if (sl) sl.textContent = heroOs === "macos" ? t.secondaryLinux : t.secondaryMac;
+    }
+    var note = document.getElementById("detected-note");
+    if (note && detectedOs) {
+      note.textContent = t.dlDetectedMsg.replace("{os}", OS_NAME[detectedOs]);
+      note.hidden = false;
+    }
+    document.querySelectorAll("[data-asset='sha']").forEach(function (el) {
+      el.href = assetUrls.sha || LATEST;
     });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var v = t[el.getAttribute("data-i18n-aria")];
-      if (typeof v === "string") el.setAttribute("aria-label", v);
-    });
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
-      var v = t[el.getAttribute("data-i18n-alt")];
-      if (typeof v === "string") el.setAttribute("alt", v);
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-      var v = t[el.getAttribute("data-i18n-placeholder")];
-      if (typeof v === "string") el.setAttribute("placeholder", v);
-    });
-    document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
-    });
-    try { localStorage.setItem("hermes-lang", lang); } catch (e) { /* private mode */ }
-    applyDownloads();
   }
 
-  function initialLang() {
-    try {
-      var saved = localStorage.getItem("hermes-lang");
-      if (saved && I18N[saved]) return saved;
-    } catch (e) { /* ignore */ }
-    var nav = (navigator.language || "pt-BR").toLowerCase();
-    if (nav.indexOf("pt") === 0) return "pt-BR";
-    if (nav.indexOf("es") === 0) return "es";
-    return "en";
+  function renderAll(nextLang) {
+    lang = nextLang;
+    window.HermesI18n.applyI18n(I18N[lang], lang);
+    applyHeroButtons();
+    renderDownloadWizard();
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (btn) {
-    btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang")); });
+  document.querySelectorAll(".os-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      selectedOs = tab.getAttribute("data-os-tab");
+      renderDownloadWizard();
+    });
   });
-  setLang(initialLang());
 
-  // ---- Pix support: copy-and-paste code (same key as Vegvísir) ----
+  var compBtnEl = document.getElementById("dl-comp-btn");
+  if (compBtnEl) {
+    compBtnEl.addEventListener("click", function (ev) {
+      var target = compBtnEl.getAttribute("data-switch-os");
+      if (target) {
+        ev.preventDefault();
+        selectedOs = target;
+        renderDownloadWizard();
+      }
+    });
+  }
+
+  window.HermesI18n.bindLangSwitcher(renderAll);
+  renderAll(lang);
+
+  // Pix copy-and-paste
   var pixCopy = document.getElementById("pix-copy");
   var pixCode = document.getElementById("pix-code");
   if (pixCopy && pixCode) {
@@ -360,16 +745,26 @@
       function done(ok) { pixCopy.textContent = ok ? t.supportCopied : t.supportCopyFail; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pixCode.textContent.trim()).then(
-          function () { done(true); }, function () { done(false); });
-      } else { done(false); }
+          function () { done(true); },
+          function () { done(false); }
+        );
+      } else {
+        done(false);
+      }
     });
   }
 
-  // ---- always the latest release ----
+  // Always resolve against the latest public release
   var MATCHERS = {
-    deb: /\.deb$/i, dmg: /\.dmg$/i, exe: /\.exe$/i, apk: /\.apk$/i,
-    ipa: /\.ipa$/i, gnome: /gnome.*\.zip$/i, sha: /^SHA256SUMS\.txt$/i
+    deb: /\.deb$/i,
+    dmg: /\.dmg$/i,
+    exe: /\.exe$/i,
+    apk: /\.apk$/i,
+    ipa: /\.ipa$/i,
+    gnome: /gnome.*\.zip$/i,
+    sha: /^SHA256SUMS\.txt$/i
   };
+
   fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
     headers: { Accept: "application/vnd.github+json" }
   })
@@ -391,9 +786,10 @@
           }
         });
       });
-      applyDownloads();
+      applyHeroButtons();
+      renderDownloadWizard();
     })
-    .catch(function () { /* buttons keep pointing at /releases/latest */ });
+    .catch(function () { /* fallback links remain /releases/latest */ });
 
   fetch("https://api.github.com/repos/" + REPO, {
     headers: { Accept: "application/vnd.github+json" }
@@ -409,9 +805,7 @@
     })
     .catch(function () { /* stars stay hidden */ });
 
-  // ---- newsletter (Vercel + Resend) ----
-  // POSTs to the hermes-newsletter function; the Resend key lives only
-  // server-side. 503 = not configured yet, shown honestly as "soon".
+  // Newsletter (serverless endpoint)
   var newsForm = document.getElementById("newsletter-form");
   if (newsForm) {
     newsForm.addEventListener("submit", function (ev) {
@@ -421,8 +815,12 @@
       var emailEl = document.getElementById("newsletter-email");
       var submit = document.getElementById("newsletter-submit");
       var email = (emailEl.value || "").trim().toLowerCase();
-      if (newsForm.elements.website && newsForm.elements.website.value) return; // honeypot
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = t.newsInvalid; emailEl.focus(); return; }
+      if (newsForm.elements.website && newsForm.elements.website.value) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        status.textContent = t.newsInvalid;
+        emailEl.focus();
+        return;
+      }
       status.textContent = t.newsSending;
       submit.disabled = true;
       function finish(msg) { status.textContent = msg; submit.disabled = false; }

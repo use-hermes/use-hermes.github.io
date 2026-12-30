@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hermes — Rode os apps do seu Mac em qualquer lugar. Como se fossem nativos.</title>
-<meta name="description" content="O Hermes transmite janelas individuais do macOS para Ubuntu, Windows, Android e iOS como janelas nativas locais. Gratuito, privado e só na rede local.">
+<title>Hermes: rode os apps do seu Mac em qualquer lugar, como janelas nativas</title>
+<meta name="description" content="O Hermes transmite janelas individuais do macOS para Ubuntu, Windows, Android e iOS na rede local. Beta gratuita (v0.x); modelo freemium a partir da v1.0.">
 <meta name="theme-color" content="#070B14">
 <meta property="og:title" content="Hermes by THEROVERSE">
-<meta property="og:description" content="Rode os apps do seu Mac em qualquer lugar. Como se fossem nativos.">
+<meta property="og:description" content="Rode os apps do seu Mac em qualquer lugar, como janelas nativas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://use-hermes.github.io/">
 <meta property="og:image" content="https://use-hermes.github.io/assets/hermes-icon.png">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/hermes-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -25,7 +25,12 @@
     <span class="brand-name">Hermes<small>THEROVERSE</small></span>
   </a>
   <nav aria-label="Main">
-    <a href="#features" data-i18n="navFeatures">Recursos</a><a href="#how" data-i18n="navHow">Como funciona</a><a href="#download" data-i18n="navDownload">Download</a><a href="#roadmap">Roadmap</a><a href="#community" data-i18n="navCommunity">Comunidade</a><a href="#support" data-i18n="navSupport">Apoie</a>
+    <a href="#features" data-i18n="navFeatures">Recursos</a>
+    <a href="#how" data-i18n="navHow">Como funciona</a>
+    <a href="#download" data-i18n="navDownload">Download</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#community" data-i18n="navCommunity">Comunidade</a>
+    <a href="#support" data-i18n="navSupport">Apoie</a>
     <a class="nav-star" href="https://github.com/use-hermes/use-hermes.github.io" rel="noopener" data-i18n-aria="starAria" aria-label="Deixar uma estrela no GitHub">★ <span data-i18n="navStar">Estrela</span> <span class="stars stars-count" hidden></span></a>
   </nav>
   <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Idioma">
@@ -33,90 +38,318 @@
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="es" aria-pressed="false">ES</button>
   </div>
-  <a class="btn btn-primary btn-sm" id="nav-download" data-asset="deb" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span data-i18n="navDownload">Download</span> <span data-version></span></a>
+  <a class="btn btn-primary btn-sm" id="nav-download" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span data-i18n="navDownload">Download</span> <span data-version></span></a>
 </header>
 
 <main id="top">
 <section class="hero">
-  <img class="hero-icon" src="assets/hermes-icon.png" alt="Hermes" width="96" height="96">
-  <p class="badge" data-i18n="badge">Gratuito · Rede local · Servidor macOS + clientes nativos</p>
-  <h1><span data-i18n="h1a">Rode os apps do seu Mac em qualquer lugar.</span><br><span class="grad" data-i18n="h1b">Como se fossem nativos.</span></h1>
-  <p class="sub" data-i18n="sub">O Hermes transmite janelas individuais do macOS com nitidez Retina, controles de janela nativos, área de transferência compartilhada e abertura instantânea pelo Spotlight — sem sessões remotas desajeitadas de área de trabalho inteira.</p>
+  <img class="hero-icon" src="assets/hermes-icon.png" alt="Hermes" width="88" height="88">
+  <h1><span data-i18n="h1a">Rode os apps do seu Mac em qualquer lugar.</span><br><span class="headline-accent" data-i18n="h1b">Como se fossem nativos.</span></h1>
+  <p class="hero-meta-line" data-i18n="badge">Beta gratuito (v0.x) · Freemium a partir da v1.0 · LAN local</p>
+  <p class="sub" data-i18n="sub">O Hermes transmite janelas individuais do macOS com nitidez Retina, controles nativos, área de transferência compartilhada e abertura rápida pelo Spotlight. Sem sessões lentas de área de trabalho inteira.</p>
   <div class="cta">
-    <a class="btn btn-primary" id="primary-download" data-asset="deb" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span id="primary-label">Download para Ubuntu (.deb)</span> <span data-version></span></a>
-    <a class="btn btn-ghost" id="secondary-download" data-asset="dmg" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span id="secondary-label">Baixar servidor macOS (.dmg)</span></a>
+    <a class="btn btn-primary" id="primary-download" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span id="primary-label">Baixar para Ubuntu (.deb)</span> <span data-version></span></a>
+    <a class="btn btn-ghost" id="secondary-download" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span id="secondary-label">Baixar Servidor macOS (.dmg)</span></a>
   </div>
-  <p class="star-cta"><a class="btn btn-star" href="https://github.com/use-hermes/use-hermes.github.io" rel="noopener">★ <span data-i18n="starButton">Deixar uma estrela no GitHub</span> <span class="stars stars-count" hidden></span></a><span data-i18n="starNote">É grátis, leva 5 segundos e ajuda mais gente a encontrar o Hermes.</span></p>
+  <p class="beta-banner">
+    <strong data-i18n="betaStrong">Fase Beta (v0.x):</strong>
+    <span data-i18n="betaText">todos os recursos estão liberados gratuitamente durante o desenvolvimento. A partir da v1.0, o Hermes terá uma versão gratuita com recursos limitados e uma versão paga completa.</span>
+    <a href="terms.html#modelo-comercial" data-i18n="betaTerms">Ler Termos de Uso</a>.
+  </p>
   <p class="detected-note" id="detected-note" hidden></p>
+  <p class="star-cta"><a class="btn btn-star btn-sm" href="https://github.com/use-hermes/use-hermes.github.io" rel="noopener">★ <span data-i18n="starButton">Deixar uma estrela no GitHub</span> <span class="stars stars-count" hidden></span></a></p>
   <p class="hero-note"><span data-i18n="heroNote">Um app só, papel automático: o macOS é sempre o servidor, qualquer outro aparelho é cliente. Última versão</span> <a data-release-link href="https://github.com/use-hermes/use-hermes.github.io/releases/latest"><span data-version></span> <span data-i18n="onGithub">no GitHub</span></a>.</p>
 
-  <div class="showcase" data-i18n-aria="showcaseLabel" aria-label="Hermes rodando apps do macOS como janelas nativas do Ubuntu">
-    <div class="desktop-bar"><span class="dot-menu"></span><strong data-i18n="activities">Atividades</strong><span class="desktop-clock">Tue 14:24</span><span class="desktop-icons">◐ ⏻</span></div>
-    <div class="dock" aria-hidden="true"><img class="dock-icon" src="assets/hermes-icon.png" alt=""><span class="dock-app">▣</span><span class="dock-app">✉</span><span class="dock-app">♪</span><span class="dock-app">⚙</span></div>
-    <article class="window win-xcode">
-      <header><span class="win-title">⌘ Xcode — Hermes.xcodeproj</span><span class="win-controls"><i>−</i><i>▢</i><i>×</i></span></header>
-      <div class="code"><span class="ln">1</span><code><b>import</b> SwiftUI</code><span class="ln">2</span><code></code><span class="ln">3</span><code><b>struct</b> <em>HermesApp</em>: App {</code><span class="ln">4</span><code>  <b>var</b> body: <b>some</b> Scene {</code><span class="ln">5</span><code>    WindowGroup { ContentView() }</code><span class="ln">6</span><code>  }</code><span class="ln">7</span><code>}</code></div>
-      <footer data-i18n="xcodeFoot">Janela do macOS · controles nativos do Ubuntu · Retina 2x</footer>
-    </article>
-    <article class="window win-safari">
-      <header><span class="win-title">◎ Safari — use-hermes.github.io</span><span class="win-controls"><i>−</i><i>▢</i><i>×</i></span></header>
-      <div class="safari-body"><strong>Hermes</strong><p data-i18n="safariP">Seu Mac, em cada janela.</p><span class="pill" data-i18n="connected">● Conectado · LAN · 4 ms</span></div>
-    </article>
-    <aside class="spotlight">
-      <label><span>⌕</span><input value="xcode" readonly data-i18n-aria="spotLabel" aria-label="Exemplo de busca do Hermes Spotlight"><kbd>Alt+Space</kbd></label>
-      <ul>
-        <li class="sel"><span class="app-ico crimson">⌘</span><div><strong>Xcode</strong><small data-i18n="spotXcode">App do Mac · abre como janela nativa</small></div><kbd>↵</kbd></li>
-        <li><span class="app-ico rose">◎</span><div><strong>Safari</strong><small data-i18n="macApp">App do Mac</small></div></li>
-        <li><span class="app-ico amber">▣</span><div><strong data-i18n="files">Arquivos</strong><small data-i18n="localApp">App local do Ubuntu</small></div></li>
-        <li><span class="app-ico violet">=</span><div><strong>42 × 1.618 = 67.956</strong><small data-i18n="calculator">Calculadora</small></div></li>
-      </ul>
-      <footer data-i18n="spotFoot">Hermes Spotlight — apps do Mac + locais, um lançador só</footer>
-    </aside>
-  </div>
+  <figure class="hero-stage">
+    <svg viewBox="0 0 960 400" role="img" data-i18n-aria="stageAria" aria-label="Animação mostrando o Hermes abrindo o Xcode do Mac como janela nativa em outro computador com transferência de arquivos e clipboard" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mac laptop (Server) -->
+      <g>
+        <rect x="44" y="72" width="300" height="196" rx="14" fill="#0D1422" stroke="#334155" stroke-width="1.5"/>
+        <rect x="54" y="82" width="280" height="18" rx="4" fill="#131C2E"/>
+        <text x="64" y="95" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Finder  File  Edit</text>
+        <text x="278" y="95" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Mac</text>
+        <!-- Mac laptop dock -->
+        <rect x="92" y="230" width="204" height="28" rx="9" fill="#151E30" stroke="#334155" stroke-width="1"/>
+        <rect x="106" y="237" width="14" height="14" rx="4" fill="#38BDF8"/>
+        <rect x="130" y="237" width="14" height="14" rx="4" fill="#34D399"/>
+        <rect x="154" y="237" width="14" height="14" rx="4" fill="#FBBF24"/>
+        <rect x="178" y="237" width="14" height="14" rx="4" fill="#BE123C"/>
+        <rect x="202" y="237" width="14" height="14" rx="4" fill="#818CF8"/>
+        <rect x="226" y="237" width="14" height="14" rx="4" fill="#FDA4AF"/>
+        <rect x="250" y="237" width="14" height="14" rx="4" fill="#94A3B8"/>
+        <!-- Laptop base -->
+        <path d="M24 274 H364 L350 288 H38 Z" fill="#1E293B"/>
+        <text x="194" y="314" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">macOS (Servidor)</text>
+      </g>
+
+      <!-- LAN bridge track + bidirectional packets -->
+      <g>
+        <line x1="354" y1="158" x2="594" y2="158" stroke="#475569" stroke-width="2" class="anim-dash"/>
+        <line x1="354" y1="210" x2="594" y2="210" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <!-- Rightward packet: screenshot.png / Ctrl+V -->
+        <g class="anim-packet-r">
+          <rect x="358" y="196" width="96" height="26" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.2"/>
+          <text x="406" y="213" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">print.png</text>
+        </g>
+        <!-- Leftward packet: projeto.zip -->
+        <g class="anim-packet-l">
+          <rect x="358" y="196" width="96" height="26" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="1.2"/>
+          <text x="406" y="213" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">projeto.zip</text>
+        </g>
+        <text x="474" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">LAN · Ctrl+C ↔ Ctrl+V</text>
+      </g>
+
+      <!-- Client monitor (Ubuntu / Windows) -->
+      <g>
+        <rect x="602" y="54" width="314" height="214" rx="14" fill="#0D1422" stroke="#334155" stroke-width="1.5"/>
+        <rect x="612" y="64" width="294" height="18" rx="4" fill="#131C2E"/>
+        <text x="624" y="77" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Ubuntu / Windows</text>
+        <text x="894" y="77" text-anchor="end" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10">● LAN</text>
+        <!-- Monitor stand -->
+        <rect x="736" y="268" width="46" height="16" fill="#1E293B"/>
+        <rect x="708" y="284" width="102" height="8" rx="4" fill="#334155"/>
+        <text x="759" y="314" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">Cliente (Janelas nativas)</text>
+      </g>
+
+      <!-- Flying Xcode window (Mac -> Client) -->
+      <g class="anim-fly-window">
+        <rect x="190" y="108" width="250" height="148" rx="10" fill="#11192B" stroke="#FDA4AF" stroke-width="1.5"/>
+        <rect x="190" y="108" width="250" height="26" rx="10" fill="#1A243A"/>
+        <text x="204" y="125" fill="#F1F5F9" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Xcode: Hermes.xcodeproj</text>
+        <circle cx="400" cy="121" r="4" fill="#64748B"/>
+        <circle cx="414" cy="121" r="4" fill="#64748B"/>
+        <circle cx="428" cy="121" r="4" fill="#F43F5E"/>
+        <!-- Code lines inside flying window -->
+        <rect x="206" y="148" width="54" height="7" rx="3.5" fill="#FDA4AF"/>
+        <rect x="268" y="148" width="76" height="7" rx="3.5" fill="#38BDF8"/>
+        <rect x="206" y="166" width="90" height="7" rx="3.5" fill="#34D399"/>
+        <rect x="304" y="166" width="60" height="7" rx="3.5" fill="#CBD5E1"/>
+        <rect x="224" y="184" width="128" height="7" rx="3.5" fill="#818CF8"/>
+        <rect x="224" y="202" width="84" height="7" rx="3.5" fill="#FBBF24"/>
+        <rect x="206" y="220" width="160" height="7" rx="3.5" fill="#334155"/>
+        <rect x="206" y="238" width="68" height="7" rx="3.5" fill="#FDA4AF"/>
+      </g>
+
+      <!-- Hermes Spotlight bar centered along bottom -->
+      <g>
+        <rect x="290" y="334" width="380" height="46" rx="12" fill="#101829" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="316" cy="355" r="7" fill="none" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="321" y1="360" x2="326" y2="365" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        <text x="338" y="362" fill="#F1F5F9" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Xcode</text>
+        <rect x="383" y="347" width="2" height="19" rx="1" fill="#FDA4AF" class="anim-caret"/>
+        <rect x="444" y="342" width="114" height="30" rx="8" fill="#BE123C" class="anim-spot-sel"/>
+        <text x="501" y="361" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">Abrir no Mac</text>
+        <rect x="572" y="344" width="82" height="26" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+        <text x="613" y="361" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="11">Alt+Space</text>
+      </g>
+    </svg>
+    <figcaption class="stage-caption" data-i18n="stageCaption">Busca no Spotlight, clica e a janela do Mac aparece na sua tela com arquivos e clipboard sincronizados.</figcaption>
+  </figure>
 </section>
 
 <section id="features" class="section">
-  <p class="eyebrow" data-i18n="featuresEyebrow">Recursos principais</p><h2 data-i18n="featuresH2">Janelas, não áreas de trabalho.</h2>
+  <h2 data-i18n="featuresH2">Janelas individuais, não uma tela remota inteira.</h2>
   <div class="bento">
-    <article class="card wide"><span class="ico">▦</span><h3 data-i18n="f1t">Transmissão nativa por janela</h3><p data-i18n="f1p">Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.</p></article>
-    <article class="card"><span class="ico">⌕</span><h3>Hermes Spotlight</h3><p><kbd>Alt+Space</kbd> <span data-i18n="f2p">abre apps do Mac, apps locais, URLs, resultados de calculadora e comandos num lançador nativo rápido.</span></p></article>
-    <article class="card"><span class="ico">⧉</span><h3 data-i18n="f3t">Área de transferência compartilhada</h3><p data-i18n="f3p">Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com controles de privacidade por direção.</p></article>
-    <article class="card"><span class="ico">⇪</span><h3 data-i18n="f4t">Compartilhamento direto de arquivos</h3><p data-i18n="f4p">Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.</p></article>
-    <article class="card"><span class="ico">↻</span><h3 data-i18n="f5t">Reconexão automática, LAN sem configuração</h3><p data-i18n="f5p">O Hermes descobre seu Mac na rede local e reconecta ao último servidor ao abrir.</p></article>
-    <article class="card wide"><span class="ico">⬡</span><h3 data-i18n="f6t">Privacidade e rede local</h3><p data-i18n="f6p">Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas e sem telemetria — seus dados ficam sempre na sua rede.</p></article>
+    <article class="card wide">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <rect x="2" y="8" width="22" height="20" rx="4" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <rect x="32" y="4" width="22" height="28" rx="4" fill="#131C2E" stroke="#334155" stroke-width="1.5"/>
+          <rect x="6" y="13" width="16" height="11" rx="2" fill="#BE123C" class="anim-mini-glide"/>
+        </svg>
+        <h3 data-i18n="f1t">Transmissão nativa por janela</h3>
+      </div>
+      <p data-i18n="f1p">Cada app do macOS abre na sua própria janela nativa, com captura Retina 2x, escala nítida e minimizar, maximizar e redimensionar nos dois sentidos.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <rect x="2" y="7" width="52" height="22" rx="7" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="13" cy="17" r="4" fill="none" stroke="#FDA4AF" stroke-width="1.8"/>
+          <line x1="16" y1="20" x2="19" y2="23" stroke="#FDA4AF" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="24" y="15" width="20" height="6" rx="3" fill="#FDA4AF" class="anim-type-bar"/>
+          <rect x="46" y="12" width="2" height="12" rx="1" fill="#F1F5F9" class="anim-caret"/>
+        </svg>
+        <h3 data-i18n="f2t">Hermes Spotlight</h3>
+      </div>
+      <p><kbd>Alt+Space</kbd> <span data-i18n="f2p">abre apps do Mac, apps locais, URLs, calculadora e comandos de terminal (Mac ou cliente) em um lançador nativo rápido.</span></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <rect x="2" y="6" width="16" height="24" rx="4" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <rect x="38" y="6" width="16" height="24" rx="4" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <line x1="19" y1="15" x2="37" y2="15" stroke="#334155" stroke-width="1.5"/>
+          <line x1="19" y1="21" x2="37" y2="21" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="16" cy="15" r="3" fill="#34D399" class="anim-mini-r"/>
+          <circle cx="16" cy="21" r="3" fill="#FDA4AF" class="anim-mini-l"/>
+        </svg>
+        <h3 data-i18n="f3t">Área de transferência compartilhada</h3>
+      </div>
+      <p data-i18n="f3p">Copie texto, capturas, imagens e arquivos entre o Mac e o cliente, com chaves de privacidade por direção.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <line x1="8" y1="18" x2="48" y2="18" stroke="#475569" stroke-width="2" class="anim-dash"/>
+          <rect x="10" y="11" width="14" height="14" rx="3" fill="#FBBF24" class="anim-mini-r"/>
+          <rect x="44" y="6" width="10" height="24" rx="3" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <rect x="2" y="6" width="10" height="24" rx="3" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+        </svg>
+        <h3 data-i18n="f4t">Compartilhamento direto de arquivos</h3>
+      </div>
+      <p data-i18n="f4p">Arraste e solte arquivos entre aparelhos, com histórico persistente de transferências e abertura da pasta em um clique.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <circle cx="28" cy="18" r="4" fill="none" stroke="#34D399" stroke-width="1.5" class="anim-radar"/>
+          <circle cx="28" cy="18" r="4" fill="none" stroke="#34D399" stroke-width="1.5" class="anim-radar-delay"/>
+          <circle cx="28" cy="18" r="4" fill="#34D399"/>
+        </svg>
+        <h3 data-i18n="f5t">Reconexão automática na LAN</h3>
+      </div>
+      <p data-i18n="f5p">O Hermes encontra seu Mac na rede local sem configuração complicada e reconecta ao último servidor ao abrir.</p>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head">
+        <svg class="feat-svg" viewBox="0 0 56 36" aria-hidden="true">
+          <rect x="4" y="8" width="12" height="20" rx="3" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <rect x="40" y="8" width="12" height="20" rx="3" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+          <line x1="17" y1="18" x2="39" y2="18" stroke="#34D399" stroke-width="2" class="anim-dash"/>
+          <rect x="23" y="13" width="10" height="10" rx="3" fill="#0D1422" stroke="#34D399" stroke-width="1.5"/>
+        </svg>
+        <h3 data-i18n="f6t">Privacidade e rede local</h3>
+      </div>
+      <p data-i18n="f6p">Transmissão direta ponto a ponto na sua LAN. Sem relés na nuvem, sem contas obrigatórias e sem telemetria na Beta.</p>
+    </article>
   </div>
 </section>
 
 <section id="how" class="section">
-  <p class="eyebrow" data-i18n="howEyebrow">Como funciona</p><h2 data-i18n="howH2">Três passos até o seu Mac, em todo lugar.</h2>
+  <h2 data-i18n="howH2">Três passos até o seu Mac em outro aparelho.</h2>
   <ol class="steps">
-    <li><span>01</span><h3 data-i18n="s1t">Instale o Hermes no macOS</h3><p data-i18n="s1p">Versão universal para Apple Silicon e Intel. Na primeira abertura, conceda Gravação de Tela e Acessibilidade em Ajustes do Sistema → Privacidade e Segurança.</p></li>
-    <li><span>02</span><h3 data-i18n="s2t">Instale o Hermes no seu aparelho</h3><p data-i18n="s2p">Ubuntu/Debian, Windows, Android ou iOS/iPadOS via sideload. O papel é automático — os clientes encontram seu Mac na LAN.</p></li>
-    <li><span>03</span><h3 data-i18n="s3t">Aperte Alt+Space</h3><p data-i18n="s3p">Abra qualquer app do Mac direto no seu fluxo, como janela nativa ao lado dos seus apps locais.</p></li>
+    <li>
+      <svg class="step-svg" viewBox="0 0 240 68" aria-hidden="true">
+        <rect x="16" y="12" width="76" height="44" rx="8" fill="#131C2E" stroke="#FDA4AF" stroke-width="1.5"/>
+        <text x="54" y="38" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">macOS</text>
+        <line x1="100" y1="34" x2="146" y2="34" stroke="#F43F5E" stroke-width="2" class="anim-dash"/>
+        <rect x="154" y="12" width="70" height="44" rx="8" fill="#131C2E" stroke="#334155" stroke-width="1.5"/>
+        <text x="189" y="38" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="11">.dmg</text>
+      </svg>
+      <h3 data-i18n="s1t">1. Instale no Mac (Servidor)</h3>
+      <p data-i18n="s1p">Versão universal para Apple Silicon e Intel. Na primeira abertura, autorize Gravação de Tela e Acessibilidade em Ajustes do Sistema.</p>
+    </li>
+    <li>
+      <svg class="step-svg" viewBox="0 0 240 68" aria-hidden="true">
+        <rect x="16" y="14" width="46" height="40" rx="6" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+        <rect x="70" y="14" width="46" height="40" rx="6" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+        <rect x="124" y="14" width="46" height="40" rx="6" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+        <rect x="178" y="14" width="46" height="40" rx="6" fill="#131C2E" stroke="#34D399" stroke-width="1.5"/>
+        <circle cx="201" cy="34" r="4" fill="none" stroke="#34D399" stroke-width="1.5" class="anim-radar"/>
+        <text x="39" y="38" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">.deb</text>
+        <text x="93" y="38" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">.exe</text>
+        <text x="147" y="38" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">.apk</text>
+        <text x="201" y="38" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10">.ipa</text>
+      </svg>
+      <h3 data-i18n="s2t">2. Instale no outro aparelho (Cliente)</h3>
+      <p data-i18n="s2p">Ubuntu/Debian, Windows, Android ou iOS/iPadOS via sideload. Os clientes encontram seu Mac automaticamente na rede local.</p>
+    </li>
+    <li>
+      <svg class="step-svg" viewBox="0 0 240 68" aria-hidden="true">
+        <rect x="18" y="20" width="96" height="28" rx="8" fill="#131C2E" stroke="#475569" stroke-width="1.5"/>
+        <text x="66" y="38" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11">Alt+Space</text>
+        <line x1="120" y1="34" x2="162" y2="34" stroke="#34D399" stroke-width="2" class="anim-dash"/>
+        <rect x="170" y="14" width="52" height="40" rx="7" fill="#10192A" stroke="#34D399" stroke-width="1.5"/>
+        <rect x="178" y="24" width="36" height="6" rx="3" fill="#FDA4AF" class="anim-type-bar"/>
+        <rect x="178" y="36" width="24" height="6" rx="3" fill="#38BDF8"/>
+      </svg>
+      <h3 data-i18n="s3t">3. Aperte Alt+Space e trabalhe</h3>
+      <p data-i18n="s3p">Escolha qualquer app do Mac e ele abre como janela nativa ao lado dos seus programas locais.</p>
+    </li>
   </ol>
 </section>
 
 <section id="download" class="section">
-  <p class="eyebrow" data-i18n="dlEyebrow">Plataformas e downloads</p>
   <h2><span data-i18n="dlH2">Baixe o Hermes</span> <span data-version></span></h2>
-  <p class="section-sub"><span data-i18n="dlSub">Todas as plataformas abaixo saem na última release do GitHub. Os links sempre apontam para os arquivos da versão mais nova; confira seu download com o</span> <a data-asset="sha" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest">SHA256SUMS.txt</a>.</p>
-  <div class="downloads">
-    <article class="card dl" data-platform="macos"><header><span class="ico"></span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="macT">Servidor macOS</h3><p data-i18n="macP">Universal — Apple Silicon + Intel. O anfitrião ao qual todo cliente se conecta.</p><a class="btn btn-primary" data-asset="dmg" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="dlDmg">Baixar .dmg</a><small data-file="dmg"></small></article>
-    <article class="card dl" data-platform="linux"><header><span class="ico">◈</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="linuxT">Cliente Ubuntu / Debian</h3><p data-i18n="linuxP">Janelas nativas, ícone na bandeja e Hermes Spotlight na sua área de trabalho.</p><a class="btn btn-primary" data-asset="deb" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="dlDeb">Baixar .deb</a><small data-file="deb"></small><a class="extra" data-asset="gnome" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="gnomeExtra">+ Extensão GNOME Spaces opcional (.zip)</a></article>
-    <article class="card dl" data-platform="windows"><header><span class="ico">⊞</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="winT">Cliente Windows</h3><p data-i18n="winP">Apps do Mac como janelas nativas do Windows, x64.</p><a class="btn btn-primary" data-asset="exe" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="dlExe">Baixar .exe</a><small data-file="exe"></small></article>
-    <article class="card dl" data-platform="android"><header><span class="ico">▣</span><span class="pill ok" data-i18n="available">Disponível</span></header><h3 data-i18n="androidT">Cliente Android</h3><p data-i18n="androidP">Seus apps do Mac no celular e no tablet, pela sua LAN.</p><a class="btn btn-primary" data-asset="apk" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="dlApk">Baixar .apk</a><small data-file="apk"></small></article>
-    <article class="card dl" data-platform="ios"><header><span class="ico"></span><span class="pill warn">Sideload</span></header><h3 data-i18n="iosT">Cliente iOS / iPadOS</h3><p data-i18n="iosP">IPA não assinado para AltStore / Sideloadly. Ainda não está na App Store — instale com os olhos abertos.</p><a class="btn btn-primary" data-asset="ipa" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" data-i18n="dlIpa">Baixar .ipa</a><small data-file="ipa"></small></article>
-    <article class="card dl source"><header><span class="ico">⌥</span><span class="pill ok">SHA-256</span></header><h3 data-i18n="sourceT">Versões &amp; Checksums</h3><p data-i18n="sourceP">Histórico completo de releases, notas da versão e hashes SHA-256 oficiais no GitHub.</p><a class="btn btn-ghost" href="https://github.com/use-hermes/use-hermes.github.io/releases">use-hermes / Releases</a><small data-i18n="sourceSmall">Notas da versão, checksums e avisos de licença</small></article>
+  <p class="section-sub" data-i18n="dlSub">Identificamos o seu sistema para mostrar exatamente o que instalar primeiro. Todos os instaladores da Beta v0.x são gratuitos; a partir da v1.0, haverá plano gratuito limitado e versão paga.</p>
+
+  <div class="dl-bridge" aria-hidden="true">
+    <svg viewBox="0 0 720 96" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="18" width="210" height="60" rx="12" fill="#10192A" stroke="#FDA4AF" stroke-width="1.5"/>
+      <text x="125" y="45" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="700" data-i18n="dlBridgeServer">Seu Mac (Servidor)</text>
+      <text x="125" y="65" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">Hermes.dmg</text>
+
+      <line x1="238" y1="48" x2="482" y2="48" stroke="#34D399" stroke-width="2" class="anim-dash"/>
+      <circle cx="360" cy="48" r="5" fill="#34D399"/>
+      <text x="360" y="34" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">LAN</text>
+
+      <rect x="490" y="18" width="210" height="60" rx="12" fill="#10192A" stroke="#34D399" stroke-width="1.5"/>
+      <text id="bridge-client-label" x="595" y="45" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="700">Ubuntu/Linux</text>
+      <text x="595" y="65" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" data-i18n="dlBridgeClient">Cliente selecionado</text>
+    </svg>
+  </div>
+
+  <p class="dl-role-label" data-i18n="dlPickLabel" style="margin:0 0 .65rem">Usando outro aparelho? Escolha o sistema:</p>
+  <div class="os-tabs" role="tablist" aria-label="Sistema operacional">
+    <button type="button" class="os-tab" role="tab" data-os-tab="macos" aria-selected="false"><span class="tab-dot" hidden></span>macOS</button>
+    <button type="button" class="os-tab" role="tab" data-os-tab="linux" aria-selected="true"><span class="tab-dot" hidden></span>Ubuntu / Debian</button>
+    <button type="button" class="os-tab" role="tab" data-os-tab="windows" aria-selected="false"><span class="tab-dot" hidden></span>Windows</button>
+    <button type="button" class="os-tab" role="tab" data-os-tab="android" aria-selected="false"><span class="tab-dot" hidden></span>Android</button>
+    <button type="button" class="os-tab" role="tab" data-os-tab="ios" aria-selected="false"><span class="tab-dot" hidden></span>iOS / iPadOS</button>
+  </div>
+
+  <div class="dl-wizard">
+    <article class="dl-panel dl-primary-panel">
+      <div class="dl-panel-top">
+        <span class="dl-role-label" id="dl-primary-role">Passo 1 · Este aparelho é o Cliente</span>
+        <span class="pill ok" id="dl-primary-pill">Beta gratuita</span>
+      </div>
+      <h3 id="dl-primary-title">Cliente Ubuntu / Debian (.deb)</h3>
+      <p id="dl-primary-body">Janelas nativas, ícone na bandeja e Hermes Spotlight integrado ao seu desktop Linux.</p>
+      <ol class="dl-steps-mini" id="dl-primary-steps"></ol>
+      <div class="dl-actions">
+        <a class="btn btn-primary" id="dl-primary-btn" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest">Baixar para Ubuntu (.deb)</a>
+        <a class="dl-extra" id="dl-primary-extra" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest" hidden></a>
+      </div>
+      <p class="dl-meta" id="dl-primary-file"></p>
+    </article>
+
+    <article class="dl-panel">
+      <div class="dl-panel-top">
+        <span class="dl-role-label" id="dl-comp-role">Passo 2 · Instale também no seu Mac</span>
+        <span class="pill ok" data-i18n="dlAvailable">Beta gratuita</span>
+      </div>
+      <h3 id="dl-comp-title">E no seu Mac, instale o Servidor</h3>
+      <p id="dl-comp-body">O Mac é sempre quem envia as janelas. Sem o servidor instalado nele, o cliente não tem apps para abrir.</p>
+      <div class="dl-actions">
+        <a class="btn btn-ghost" id="dl-comp-btn" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest">Baixar Servidor macOS (.dmg)</a>
+      </div>
+      <p class="dl-meta" id="dl-comp-file"></p>
+    </article>
+  </div>
+
+  <div class="dl-footer-bar">
+    <span><strong data-i18n="dlShaLabel">Verificar integridade:</strong> <a data-asset="sha" href="https://github.com/use-hermes/use-hermes.github.io/releases/latest">SHA256SUMS.txt</a></span>
+    <div class="dl-footer-links">
+      <a href="https://github.com/use-hermes/use-hermes.github.io/releases" data-i18n="dlAllReleases">Histórico de releases</a>
+      <a href="https://github.com/use-hermes/use-hermes.github.io/blob/main/THIRD-PARTY-NOTICES.md" data-i18n="dlNotices">Avisos de licença</a>
+    </div>
   </div>
 </section>
 
 <section id="roadmap" class="section roadmap">
-  <p class="eyebrow">Roadmap</p><h2 data-i18n="roadH2">Para onde o Hermes voa agora.</h2>
+  <h2 data-i18n="roadH2">Para onde o Hermes vai agora.</h2>
   <ul>
-    <li><strong data-i18n="r1t">Polir a ponte</strong><span data-i18n="r1p">Latência, moldura das janelas e reconexão reforçadas pelo uso real.</span></li>
-    <li><strong data-i18n="r2t">Versões assinadas</strong><span data-i18n="r2p">Notarização no macOS e instaladores assinados, para a primeira abertura ser sem graça.</span></li>
-    <li><strong data-i18n="r3t">Mais pacotes Linux</strong><span data-i18n="r3p">.rpm e companhia ao lado do .deb.</span></li>
-    <li><strong data-i18n="r4t">Modo jogo</strong><span data-i18n="r4p">Transmissão em tela cheia para jogos, depois que a ponte de janelas estiver provada.</span></li>
+    <li><strong data-i18n="r1t">Polir a ponte</strong><span data-i18n="r1p">Latência, moldura das janelas, clipboard e reconexão reforçados pelo uso real.</span></li>
+    <li><strong data-i18n="r2t">Versões assinadas</strong><span data-i18n="r2p">Notarização no macOS e instaladores assinados para eliminar avisos do sistema.</span></li>
+    <li><strong data-i18n="r3t">Mais pacotes Linux</strong><span data-i18n="r3p">Empacotamento .rpm e outras distros ao lado do .deb.</span></li>
+    <li><strong data-i18n="r4t">Lançamento v1.0 (freemium)</strong><span data-i18n="r4p">Versão gratuita mantida com recursos essenciais limitados e plano pago com todos os recursos avançados.</span></li>
   </ul>
 </section>
 
@@ -127,10 +360,9 @@
       <p><strong>18 <span data-i18n="authorYears">anos</span></strong><span data-i18n="authorBuilding">construindo software</span></p>
     </div>
     <div class="author-copy">
-      <p class="eyebrow" data-i18n="authorEyebrow">Código nascido de experiência real</p>
       <h2 data-i18n="authorH2">Construído por quem vive entre dois sistemas.</h2>
-      <p><span data-i18n="authorBioBefore">Sou </span><strong>Anthero Vieira Neto</strong><span data-i18n="authorBioAfter">, arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais — do código à cultura de entrega.</span></p>
-      <p data-i18n="authorStory">O Hermes nasceu da mesma vontade de eliminar fricção que move o THEROVERSE — só que apontada para a fronteira entre o Mac e todo o resto. Em vez de trocar de máquina para usar um app, o mensageiro atravessa a rede local e traz a janela até você.</p>
+      <p><span data-i18n="authorBioBefore">Sou </span><strong>Anthero Vieira Neto</strong><span data-i18n="authorBioAfter">, arquiteto de software sênior e DevOps Engineer. Trabalho com TypeScript, Python, Kubernetes e IA aplicada a produtos reais, do código à cultura de entrega.</span></p>
+      <p data-i18n="authorStory">O Hermes nasceu da vontade de eliminar fricção entre o Mac e todo o resto. Em vez de trocar de máquina para abrir um app, a janela atravessa a rede local e chega até você.</p>
       <div class="author-links">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/anthero-vieira-neto-aa7a6b8a" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/netovieira" rel="noopener">GitHub</a>
@@ -143,36 +375,38 @@
 <section id="ecosystem" class="section ecosystem">
   <div class="eco-panel">
     <div class="eco-copy">
-      <p class="eyebrow" data-i18n="ecoEyebrow">Ecossistema THEROVERSE</p>
       <h2 data-i18n="ecoH2">Hermes é uma peça de um universo maior.</h2>
-      <p data-i18n="ecoP">No THEROVERSE, cada produto ocupa o seu lugar e resolve uma parte do caminho. O Hermes é o mensageiro: atravessa a rede local e leva as janelas do seu Mac para onde você estiver. Conheça as outras peças desse ecossistema.</p>
+      <p data-i18n="ecoP">No THEROVERSE, cada produto resolve uma parte real do caminho. O Hermes é o mensageiro: atravessa a rede local e leva as janelas do seu Mac para onde você estiver.</p>
       <a class="btn btn-primary" href="https://theroverse.github.io/" data-i18n="ecoButton">Explorar o THEROVERSE</a>
     </div>
-    <div class="eco-map" aria-hidden="true">
-      <span class="eco-orbit orbit-a"></span><span class="eco-orbit orbit-b"></span>
-      <span class="eco-node node-open" data-i18n="ecoOpen">Sem nuvem</span>
-      <span class="eco-node node-local" data-i18n="ecoLocal">Local primeiro</span>
-      <span class="eco-node node-craft" data-i18n="ecoCraft">Feito para durar</span>
-      <span class="eco-center">THEROVERSE</span>
-      <span class="eco-piece"><img src="assets/hermes-icon.png" alt="" width="54" height="54"><strong>Hermes</strong><small data-i18n="ecoHere">Você está aqui</small></span>
-    </div>
+    <svg class="eco-svg" viewBox="0 0 360 280" aria-hidden="true">
+      <circle cx="180" cy="140" r="108" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 6"/>
+      <ellipse cx="180" cy="140" rx="152" ry="72" fill="none" stroke="#475569" stroke-width="1.2" transform="rotate(-14 180 140)"/>
+      <circle cx="180" cy="140" r="46" fill="#10192A" stroke="#FDA4AF" stroke-width="1.5"/>
+      <text x="180" y="144" text-anchor="middle" fill="#F1F5F9" font-family="Bricolage Grotesque, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">THEROVERSE</text>
+      <circle cx="284" cy="92" r="24" fill="#240B14" stroke="#F43F5E" stroke-width="1.8"/>
+      <text x="284" y="96" text-anchor="middle" fill="#FDA4AF" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="700">Hermes</text>
+      <circle cx="82" cy="196" r="5" fill="#34D399" class="anim-radar"/>
+      <circle cx="82" cy="196" r="4" fill="#34D399"/>
+      <text x="82" y="220" text-anchor="middle" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">LAN local</text>
+      <circle cx="268" cy="216" r="4" fill="#38BDF8"/>
+      <text x="268" y="238" text-anchor="middle" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Zero nuvem</text>
+    </svg>
   </div>
 </section>
+
 <section id="community" class="section community">
-  <p class="eyebrow" data-i18n="communityEyebrow">Comunidade</p>
   <h2 data-i18n="communityH2">Ajude o Hermes a voar mais longe.</h2>
   <div class="community-grid">
     <article class="community-card star-card">
-      <span class="star-big" aria-hidden="true">★</span>
       <h3 data-i18n="starH3">Deixe uma estrela no GitHub</h3>
-      <p data-i18n="starP">Estrelas são o sinal que o GitHub usa para mostrar um projeto para mais desenvolvedores. Se o Hermes te ajudou — ou se você quer ver ele crescer — favorite o repositório. É o apoio mais rápido que existe.</p>
+      <p data-i18n="starP">Estrelas ajudam mais desenvolvedores a descobrirem o Hermes e acompanham cada nova release pública.</p>
       <a class="btn btn-star" href="https://github.com/use-hermes/use-hermes.github.io" rel="noopener">★ <span data-i18n="starButton">Deixar uma estrela no GitHub</span> <span class="stars stars-count" hidden></span></a>
       <small data-i18n="starSmall">use-hermes/use-hermes.github.io · releases oficiais</small>
     </article>
-    <article class="community-card newsletter-card">
-      <span class="ico" aria-hidden="true">✉</span>
+    <article class="community-card">
       <h3 data-i18n="newsH3">Receba as novidades por e-mail</h3>
-      <p data-i18n="newsP">Um e-mail só quando sair feature nova ou versão importante do Hermes. Sem spam, sem vender seu endereço, cancele quando quiser.</p>
+      <p data-i18n="newsP">Um e-mail apenas quando sair recurso novo ou aviso importante, incluindo a chegada da v1.0. Sem spam.</p>
       <form id="newsletter-form" novalidate>
         <label class="sr-only" for="newsletter-email" data-i18n="newsEmailLabel">Seu e-mail</label>
         <input id="newsletter-email" name="email" type="email" autocomplete="email" required data-i18n-placeholder="newsPlaceholder" placeholder="voce@exemplo.com">
@@ -180,17 +414,17 @@
         <button type="submit" class="btn btn-primary" id="newsletter-submit" data-i18n="newsButton">Quero receber</button>
       </form>
       <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
-      <small data-i18n="newsSmall">Cadastro guardado no Firebase do projeto, só para enviar as novidades do Hermes.</small>
+      <small><span data-i18n="newsSmallBefore">Cadastro opcional salvo no serviço do projeto. Leia nossa </span><a href="privacy.html" data-i18n="newsPrivacyLink">Política de Privacidade</a><span data-i18n="newsSmallAfter">.</span></small>
     </article>
   </div>
 </section>
+
 <section id="support" class="section support">
   <div class="support-card">
     <div class="support-copy">
-      <p class="eyebrow" data-i18n="supportEyebrow">Apoie o projeto</p>
-      <h2 data-i18n="supportH2">Apoie o Hermes ☕</h2>
-      <p data-i18n="supportP">O Hermes é gratuito e feito por uma pessoa só. Se ele te ajudou a usar os apps do seu Mac onde você estiver, você pode apoiar o projeto com um Pix de qualquer valor — só se quiser, sem obrigação nenhuma.</p>
-      <p data-i18n="supportHow">Aponte a câmera do app do banco para o QR ou use o Pix copia e cola:</p>
+      <h2 data-i18n="supportH2">Apoie o Hermes</h2>
+      <p data-i18n="supportP">O Hermes está gratuito durante a Beta v0.x e manterá uma versão gratuita limitada após a v1.0 (com plano pago completo). Se o app te ajudou hoje, você pode apoiar o desenvolvimento com um Pix voluntário de qualquer valor. O Pix é uma contribuição espontânea e não equivale à compra antecipada de licença.</p>
+      <p data-i18n="supportHow">Aponte a câmera do app do banco para o QR ou copie o código Pix:</p>
       <code id="pix-code" class="pix-code">00020126580014br.gov.bcb.pix01365858c738-727a-431b-b33b-a7d3f6a227575204000053039865802BR5919ANTHERO VIEIRA NETO6012SANTA ADELIA62070503***6304A293</code>
       <div class="support-actions">
         <button type="button" class="btn btn-primary" id="pix-copy" data-i18n="supportCopy">Copiar Pix (copia e cola)</button>
@@ -198,7 +432,7 @@
       <p class="support-note"><span data-i18n="supportKey">Chave Pix aleatória:</span> 5858c738-727a-431b-b33b-a7d3f6a22757<br><span data-i18n="supportThanks">Você escolhe o valor no app do banco. Obrigado!</span></p>
     </div>
     <figure class="support-qr">
-      <img src="assets/pix-qr.svg" data-i18n-alt="supportQrAlt" alt="QR Code Pix para apoiar o Hermes" width="280" height="280">
+      <img src="assets/pix-qr.svg" data-i18n-alt="supportQrAlt" alt="QR Code Pix para apoiar o Hermes" width="260" height="260">
     </figure>
   </div>
 </section>
@@ -207,16 +441,15 @@
 <footer>
   <div class="brand"><img class="brand-icon" src="assets/hermes-icon.png" alt="" width="34" height="34"><span class="brand-name">Hermes<small>THEROVERSE</small></span></div>
   <nav aria-label="Footer">
-    <a href="https://github.com/use-hermes/use-hermes.github.io">★ <span data-i18n="navStar">Estrela</span></a>
-    <a href="#community" data-i18n="newsFooter">Newsletter</a>
     <a href="https://github.com/use-hermes/use-hermes.github.io">GitHub</a>
     <a href="https://github.com/use-hermes/use-hermes.github.io/releases" data-i18n="releases">Versões</a>
-    <a href="https://github.com/use-hermes">use-hermes</a>
-    <a href="#support" data-i18n="navSupport">Apoie</a>
+    <a href="privacy.html" data-i18n="privacy">Privacidade</a>
+    <a href="terms.html" data-i18n="terms">Termos de Uso</a>
     <a href="https://github.com/use-hermes/use-hermes.github.io/blob/main/THIRD-PARTY-NOTICES.md" data-i18n="license">Avisos de licença</a>
   </nav>
   <p><span data-i18n="footerBefore">Feito por </span><a href="https://theroverse.github.io">THEROVERSE</a><span data-i18n="footerAfter">. Seu Mac, em cada janela.</span></p>
 </footer>
+<script src="assets/i18n-core.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
