@@ -1,20 +1,21 @@
 # Hermes — use-hermes.github.io
 
-Landing page for [Hermes](https://github.com/netovieira/hermes) by THEROVERSE:
+Landing page and public release hub for **Hermes** by THEROVERSE:
 run your Mac apps anywhere, like they're native. Individual macOS windows
 streamed to Ubuntu, Windows, Android and iOS over your local network.
-Open source, GPLv3.
 
 - Live site: https://use-hermes.github.io
-- Real Hermes icon and crimson/cosmos identity from `netovieira/hermes`
-  (`apps/desktop/public/hermes-icon.png`, `DESIGN.md`).
+- Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 - Three languages: pt-BR, English and Spanish (auto-detected, switchable).
 - The visitor's OS (macOS, Ubuntu/Linux, Windows, Android, iOS) is detected
   and the main download button points at that platform's build.
 - Downloads always resolve to the latest release of
-  [netovieira/hermes](https://github.com/netovieira/hermes/releases/latest)
+  [use-hermes/use-hermes.github.io](https://github.com/use-hermes/use-hermes.github.io/releases/latest)
   via the GitHub API; without the API they fall back to `/releases/latest`,
   never to a pinned old version.
+- Modular cross-repo release workflows in `.github/workflows/` build all 5
+  platforms from the private source repository using `HERMES_PRIVATE_TOKEN`
+  and publish artifacts directly to this repository's Releases.
 - Plain static HTML/CSS/JS — no build step. GitHub Pages serves the repo root.
 - Community section: GitHub star call-to-action (live star count from the
   GitHub API) and an email newsletter sign-up backed by Firebase/Firestore.
