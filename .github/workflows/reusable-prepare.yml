@@ -93,12 +93,15 @@ jobs:
           npm ci
           npm run build
 
-      - name: Validate Linux & Windows bridges and Spotlight syntax
+      - name: Validate Linux & Windows bridges, tests, and Spotlight syntax
         run: |
           find apps/linux-bridge -name '*.mjs' -print0 | xargs -0 -r -n1 node --check
           find apps/windows-bridge -name '*.mjs' -print0 | xargs -0 -r -n1 node --check
           python3 -m py_compile apps/linux-bridge/infrastructure/clipboard_helper.py
           find apps/linux-spotlight -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+          npm run test:ts
+          npm run test:integration
+          npm run test:python
 
       - name: Upload shared desktop dist artifact
         uses: actions/upload-artifact@v4
