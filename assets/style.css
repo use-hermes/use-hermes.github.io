@@ -503,6 +503,29 @@ h1 {
   animation: type-bar 3.4s ease-in-out infinite;
 }
 
+.anim-eq-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hermes-eq-pulse 1.6s ease-in-out infinite;
+}
+
+.anim-eq-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hermes-eq-pulse 1.2s ease-in-out infinite 0.2s;
+}
+
+.anim-eq-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hermes-eq-pulse 1.45s ease-in-out infinite 0.4s;
+}
+
+@keyframes hermes-eq-pulse {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.72; }
+  50% { transform: scaleY(1.1); opacity: 1; }
+}
+
 /* Sections */
 .section {
   max-width: 1160px;
