@@ -1,0 +1,93 @@
+name: Reusable Finalize Release
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      macos_result:
+        required: true
+        type: string
+      ubuntu_result:
+        required: true
+        type: string
+      windows_result:
+        required: true
+        type: string
+      android_result:
+        required: true
+        type: string
+      ios_result:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    name: Aggregate checksums & publish release
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all platform checksum artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: checksum-*
+          path: checksums
+          merge-multiple: true
+
+      - name: Build and upload SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          shopt -s nullglob
+          files=(checksums/*.sha256)
+          if [ "${#files[@]}" -gt 0 ]; then
+            cat "${files[@]}" > SHA256SUMS.txt
+            gh release upload "$TAG" SHA256SUMS.txt --clobber
+          else
+            echo "Nenhum checksum encontrado para consolidar."
+          fi
+
+      - name: Publish release if at least one asset exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          ASSET_COUNT="$(gh release view "$TAG" --json assets --jq '.assets | length')"
+          echo "Total de artefatos anexados em $TAG: $ASSET_COUNT"
+          if [ "$ASSET_COUNT" -gt 0 ]; then
+            gh release edit "$TAG" --draft=false
+            echo "Release $TAG publicada!"
+          else
+            echo "::warning::Nenhum artefato foi anexado; mantendo $TAG como draft."
+          fi
+
+      - name: Write release summary
+        env:
+          TAG: ${{ inputs.tag }}
+          MACOS: ${{ inputs.macos_result }}
+          UBUNTU: ${{ inputs.ubuntu_result }}
+          WINDOWS: ${{ inputs.windows_result }}
+          ANDROID: ${{ inputs.android_result }}
+          IOS: ${{ inputs.ios_result }}
+        run: |
+          {
+            echo "## Hermes $TAG — Resumo dos Workflows"
+            echo ""
+            echo "| Plataforma | Resultado |"
+            echo "| --- | --- |"
+            echo "| macOS (\`.dmg\`) | \`$MACOS\` |"
+            echo "| Ubuntu (\`.deb\`) | \`$UBUNTU\` |"
+            echo "| Windows (\`.exe\`) | \`$WINDOWS\` |"
+            echo "| Android (\`.apk\`) | \`$ANDROID\` |"
+            echo "| iOS (\`.ipa\`) | \`$IOS\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

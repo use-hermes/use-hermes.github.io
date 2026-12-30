@@ -1,0 +1,143 @@
+name: Reusable Prepare
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      source_repo:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+    outputs:
+      tag:
+        description: 'Tag normalizada (ex.: v0.1.4)'
+        value: ${{ jobs.prepare.outputs.tag }}
+      version:
+        description: 'Versão sem prefixo v (ex.: 0.1.4)'
+        value: ${{ jobs.prepare.outputs.version }}
+      source_ref:
+        description: 'Ref normalizada do repositório de origem'
+        value: ${{ jobs.prepare.outputs.source_ref }}
+    secrets:
+      HERMES_SOURCE_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    name: Build shared UI & ensure release draft
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+      source_ref: ${{ steps.meta.outputs.source_ref }}
+    steps:
+      - name: Verify HERMES_SOURCE_TOKEN secret is configured
+        env:
+          TOKEN: ${{ secrets.HERMES_SOURCE_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "REPLACE_ME_IN_GITHUB_SETTINGS" ]; then
+            echo "::error::O secret HERMES_SOURCE_TOKEN ainda não foi configurado. Atualize-o em Settings → Secrets and variables → Actions com um Fine-Grained PAT (Contents: Read-only em netovieira/hermes)." >&2
+            exit 1
+          fi
+
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repo }}
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Resolve tag, version, and source_ref
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_SOURCE_REF: ${{ inputs.source_ref }}
+        run: |
+          TAG="${INPUT_TAG#refs/tags/}"
+          if [ -z "$TAG" ]; then
+            echo "Erro: tag vazia." >&2
+            exit 1
+          fi
+          VERSION="${TAG#v}"
+          if [ -z "$VERSION" ]; then
+            echo "Erro: versão inválida derivada de '$TAG'." >&2
+            exit 1
+          fi
+          SOURCE_REF="${INPUT_SOURCE_REF#refs/tags/}"
+          if [ -z "$SOURCE_REF" ]; then
+            SOURCE_REF="$TAG"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "source_ref=$SOURCE_REF" >> "$GITHUB_OUTPUT"
+          echo "Preparando release $TAG (versão $VERSION) a partir de $SOURCE_REF"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build shared React shell
+        run: |
+          npm ci
+          npm run build
+
+      - name: Validate Linux & Windows bridges and Spotlight syntax
+        run: |
+          find apps/linux-bridge -name '*.mjs' -print0 | xargs -0 -r -n1 node --check
+          find apps/windows-bridge -name '*.mjs' -print0 | xargs -0 -r -n1 node --check
+          python3 -m py_compile apps/linux-bridge/infrastructure/clipboard_helper.py
+          find apps/linux-spotlight -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+
+      - name: Upload shared desktop dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-desktop-dist
+          path: apps/desktop/dist
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Ensure GitHub Release draft exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG já existe."
+          else
+            NOTES_FILE="$(mktemp)"
+            cat > "$NOTES_FILE" <<EOF
+          ## Hermes $TAG
+
+          Aplicativos nativos do seu Mac como janelas nativas em outros dispositivos na rede local.
+
+          ### Artefatos desta versão
+          - **macOS (Servidor Universal — Apple Silicon + Intel):** \`Hermes-${VERSION}-macos-universal.dmg\`
+          - **Ubuntu/Debian (Cliente):** \`hermes-client_${VERSION}_amd64.deb\`
+          - **Extensão GNOME Spaces (opcional):** \`hermes-spaces-gnome-extension_${VERSION}.zip\`
+          - **Windows (Cliente x64):** \`Hermes-${VERSION}-windows-x64.exe\`
+          - **Android (Cliente):** \`Hermes-${VERSION}-android.apk\`
+          - **iOS / iPadOS (Cliente, IPA não assinado para sideload/AltStore/Sideloadly):** \`Hermes-${VERSION}-ios.ipa\`
+          - **Checksums:** \`SHA256SUMS.txt\`
+
+          ### Permissões no macOS
+          Ao abrir \`Hermes.app\` pela primeira vez, conceda **Gravação de Tela** e **Acessibilidade** em **Ajustes do Sistema → Privacidade e Segurança**.
+          EOF
+            gh release create "$TAG" \
+              --draft \
+              --target "${GITHUB_SHA}" \
+              --title "Hermes $TAG" \
+              --notes-file "$NOTES_FILE"
+            rm -f "$NOTES_FILE"
+          fi

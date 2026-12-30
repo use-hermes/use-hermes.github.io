@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de release no repositório público (ex.: v0.1.4)'
+        required: true
+        type: string
+      source_ref:
+        description: 'Tag, branch ou commit em netovieira/hermes (padrão: igual à tag)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  # Etapa compartilhada e reutilizável: valida código, compila a casca React
+  # e prepara o draft da Release antes de disparar todas as plataformas em paralelo.
+  prepare:
+    name: Prepare & Shared Build
+    uses: ./.github/workflows/reusable-prepare.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ inputs.source_ref || inputs.tag || github.ref_name }}
+
+  # Workflows isolados por plataforma em paralelo: falha em uma plataforma não interrompe as outras.
+  macos:
+    name: macOS (.dmg)
+    needs: [prepare]
+    uses: ./.github/workflows/release-macos.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ needs.prepare.outputs.source_ref }}
+
+  ubuntu:
+    name: Ubuntu (.deb)
+    needs: [prepare]
+    uses: ./.github/workflows/release-ubuntu.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ needs.prepare.outputs.source_ref }}
+
+  windows:
+    name: Windows (.exe)
+    needs: [prepare]
+    uses: ./.github/workflows/release-windows.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ needs.prepare.outputs.source_ref }}
+
+  android:
+    name: Android (.apk)
+    needs: [prepare]
+    uses: ./.github/workflows/release-android.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ needs.prepare.outputs.source_ref }}
+
+  ios:
+    name: iOS (.ipa)
+    needs: [prepare]
+    uses: ./.github/workflows/release-ios.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      source_repo: 'netovieira/hermes'
+      source_ref: ${{ needs.prepare.outputs.source_ref }}
+
+  # Consolida checksums, publica o resumo e tira a Release de draft se houver artefato publicado.
+  finalize:
+    name: Finalize Release
+    needs: [prepare, macos, ubuntu, windows, android, ios]
+    if: always() && needs.prepare.result == 'success'
+    uses: ./.github/workflows/reusable-finalize-release.yml
+    with:
+      tag: ${{ needs.prepare.outputs.tag }}
+      version: ${{ needs.prepare.outputs.version }}
+      macos_result: ${{ needs.macos.result }}
+      ubuntu_result: ${{ needs.ubuntu.result }}
+      windows_result: ${{ needs.windows.result }}
+      android_result: ${{ needs.android.result }}
+      ios_result: ${{ needs.ios.result }}

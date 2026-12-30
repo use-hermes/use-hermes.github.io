@@ -1,0 +1,79 @@
+name: Release macOS
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      source_repo:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+    secrets:
+      HERMES_SOURCE_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build macOS Server (.dmg)
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repo }}
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Show Swift toolchain
+        run: swift --version
+
+      - name: Build and package Hermes.dmg (Universal arm64 + x86_64)
+        env:
+          HERMES_VERSION: ${{ inputs.version }}
+          HERMES_BUILD_UNIVERSAL: '1'
+        run: bash scripts/mac/package-server-dmg.sh
+
+      - name: Prepare release asset and checksum
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p release-out checksums
+          ASSET="release-out/Hermes-${VERSION}-macos-universal.dmg"
+          cp dist/mac/Hermes.dmg "$ASSET"
+          (cd release-out && shasum -a 256 "Hermes-${VERSION}-macos-universal.dmg") > checksums/macos.sha256
+          ls -lh release-out checksums
+
+      - name: Upload macOS asset to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          ASSET="release-out/Hermes-${VERSION}-macos-universal.dmg"
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "$ASSET" --clobber; then
+              exit 0
+            fi
+            echo "Tentativa $attempt falhou; aguardando antes de repetir..."
+            sleep 4
+          done
+          exit 1
+
+      - name: Upload macOS checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksum-macos
+          path: checksums/macos.sha256
+          retention-days: 1

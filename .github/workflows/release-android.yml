@@ -1,0 +1,139 @@
+name: Release Android
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      source_repo:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+    secrets:
+      HERMES_SOURCE_TOKEN:
+        required: true
+      ANDROID_KEYSTORE_BASE64:
+        required: false
+      ANDROID_KEYSTORE_PASS:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASS:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android Client (.apk)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repo }}
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configure Android SDK 35
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Erro: sdkmanager não encontrado em $SDK_ROOT" >&2
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Prepare signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/hermes-release.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+            echo "HERMES_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "HERMES_KEYSTORE_PASS=${ANDROID_KEYSTORE_PASS:-hermes-release}" >> "$GITHUB_ENV"
+            echo "HERMES_KEY_ALIAS=${ANDROID_KEY_ALIAS:-hermes}" >> "$GITHUB_ENV"
+            echo "HERMES_KEY_PASS=${ANDROID_KEY_PASS:-hermes-release}" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "hermes-community" \
+              -alias "hermes" \
+              -keypass "hermes-community" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Hermes, OU=THEROVERSE, O=use-hermes, C=BR"
+            echo "HERMES_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "HERMES_KEYSTORE_PASS=hermes-community" >> "$GITHUB_ENV"
+            echo "HERMES_KEY_ALIAS=hermes" >> "$GITHUB_ENV"
+            echo "HERMES_KEY_PASS=hermes-community" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Android release APK
+        working-directory: apps/android
+        env:
+          HERMES_VERSION: ${{ inputs.version }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verify signature, checksum, and upload Android APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p release-out checksums
+          APK="$(find apps/android/app/build/outputs/apk/release -maxdepth 1 -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "Erro: nenhum APK assinado encontrado." >&2
+            ls -la apps/android/app/build/outputs/apk/release/ || true
+            exit 1
+          fi
+          TARGET="release-out/Hermes-${VERSION}-android.apk"
+          cp "$APK" "$TARGET"
+          APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$TARGET"
+          fi
+          (cd release-out && sha256sum "Hermes-${VERSION}-android.apk") > checksums/android.sha256
+          ls -lh release-out checksums
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "$TARGET" --clobber; then
+              exit 0
+            fi
+            sleep 4
+          done
+          exit 1
+
+      - name: Upload Android checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksum-android
+          path: checksums/android.sha256
+          retention-days: 1

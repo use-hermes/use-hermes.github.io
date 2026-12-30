@@ -1,0 +1,92 @@
+name: Release Ubuntu
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      source_repo:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+    secrets:
+      HERMES_SOURCE_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-ubuntu:
+    name: Build Ubuntu Client (.deb)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repo }}
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Download shared React dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: hermes-desktop-dist
+          path: apps/desktop/dist
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake ninja-build pkg-config g++ dpkg-dev \
+            libsdl2-dev libavcodec-dev libavutil-dev libswscale-dev
+
+      - name: Build Ubuntu .deb package
+        env:
+          HERMES_VERSION: ${{ inputs.version }}
+          HERMES_SKIP_DESKTOP_BUILD: '1'
+        run: bash scripts/linux/build-deb.sh
+
+      - name: Prepare release assets and checksums
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p release-out checksums
+          DEB_NAME="hermes-client_${VERSION}_amd64.deb"
+          EXT_NAME="hermes-spaces-gnome-extension_${VERSION}.zip"
+          cp "dist/linux/${DEB_NAME}" "release-out/${DEB_NAME}"
+          cp "dist/linux/hermes-client_${VERSION}_amd64/usr/share/hermes/extensions/hermes-spaces@theroverse.dev.zip" "release-out/${EXT_NAME}"
+          (cd release-out && sha256sum "$DEB_NAME" "$EXT_NAME") > checksums/ubuntu.sha256
+          ls -lh release-out checksums
+
+      - name: Upload Ubuntu assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          DEB="release-out/hermes-client_${VERSION}_amd64.deb"
+          EXT="release-out/hermes-spaces-gnome-extension_${VERSION}.zip"
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "$DEB" "$EXT" --clobber; then
+              exit 0
+            fi
+            echo "Tentativa $attempt falhou; aguardando antes de repetir..."
+            sleep 4
+          done
+          exit 1
+
+      - name: Upload Ubuntu checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksum-ubuntu
+          path: checksums/ubuntu.sha256
+          retention-days: 1

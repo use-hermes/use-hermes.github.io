@@ -1,0 +1,106 @@
+name: Release Windows
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      source_repo:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+    secrets:
+      HERMES_SOURCE_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Client (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repo }}
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup MSYS2 UCRT64 (SDL2 + FFmpeg + MinGW)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-SDL2
+            mingw-w64-ucrt-x86_64-ffmpeg
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe') -and -not (Get-Command ISCC -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Download shared React dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: hermes-desktop-dist
+          path: apps/desktop/dist
+
+      - name: Build Windows installer (.exe)
+        shell: pwsh
+        env:
+          HERMES_VERSION: ${{ inputs.version }}
+          HERMES_SKIP_DESKTOP_BUILD: '1'
+          MSYS2_BASH: ${{ steps.msys2.outputs.msys2-location }}\usr\bin\bash.exe
+        run: ./scripts/windows/build-installer.ps1
+
+      - name: Prepare checksum and upload Windows asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          New-Item -ItemType Directory -Force -Path release-out, checksums | Out-Null
+          $exe = Get-ChildItem -Path dist/windows -Filter "Hermes-$env:VERSION-windows-x64.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Nenhum instalador .exe encontrado em dist/windows." }
+          $target = "release-out/Hermes-$env:VERSION-windows-x64.exe"
+          Copy-Item $exe.FullName $target -Force
+          $hash = (Get-FileHash $target -Algorithm SHA256).Hash.ToLower()
+          "$hash  Hermes-$env:VERSION-windows-x64.exe" | Set-Content -Path checksums/windows.sha256 -Encoding ascii
+          Get-Item $target | Select-Object Name, Length
+          for ($i = 1; $i -le 3; $i++) {
+            gh release upload $env:TAG $target --clobber
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Start-Sleep -Seconds 4
+          }
+          exit 1
+
+      - name: Upload Windows checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksum-windows
+          path: checksums/windows.sha256
+          retention-days: 1
