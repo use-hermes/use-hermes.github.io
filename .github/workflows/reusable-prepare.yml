@@ -23,7 +23,7 @@ on:
         description: 'Ref normalizada do repositório de origem'
         value: ${{ jobs.prepare.outputs.source_ref }}
     secrets:
-      HERMES_SOURCE_TOKEN:
+      HERMES_PRIVATE_TOKEN:
         required: true
 
 permissions:
@@ -38,12 +38,12 @@ jobs:
       version: ${{ steps.meta.outputs.version }}
       source_ref: ${{ steps.meta.outputs.source_ref }}
     steps:
-      - name: Verify HERMES_SOURCE_TOKEN secret is configured
+      - name: Verify HERMES_PRIVATE_TOKEN secret is configured
         env:
-          TOKEN: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          TOKEN: ${{ secrets.HERMES_PRIVATE_TOKEN }}
         run: |
           if [ -z "$TOKEN" ] || [ "$TOKEN" = "REPLACE_ME_IN_GITHUB_SETTINGS" ]; then
-            echo "::error::O secret HERMES_SOURCE_TOKEN ainda não foi configurado. Atualize-o em Settings → Secrets and variables → Actions com um Fine-Grained PAT (Contents: Read-only em netovieira/hermes)." >&2
+            echo "::error::O secret HERMES_PRIVATE_TOKEN ainda não foi configurado. Atualize-o em Settings → Secrets and variables → Actions com um Fine-Grained PAT (Contents: Read-only em netovieira/hermes)." >&2
             exit 1
           fi
 
@@ -52,7 +52,7 @@ jobs:
         with:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.source_ref }}
-          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          token: ${{ secrets.HERMES_PRIVATE_TOKEN }}
           persist-credentials: false
 
       - name: Resolve tag, version, and source_ref

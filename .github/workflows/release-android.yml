@@ -16,7 +16,7 @@ on:
         required: true
         type: string
     secrets:
-      HERMES_SOURCE_TOKEN:
+      HERMES_PRIVATE_TOKEN:
         required: true
       ANDROID_KEYSTORE_BASE64:
         required: false
@@ -40,7 +40,7 @@ jobs:
         with:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.source_ref }}
-          token: ${{ secrets.HERMES_SOURCE_TOKEN }}
+          token: ${{ secrets.HERMES_PRIVATE_TOKEN }}
           persist-credentials: false
 
       - name: Setup Java 17
