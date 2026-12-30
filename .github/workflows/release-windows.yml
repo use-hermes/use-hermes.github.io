@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Setup MSYS2 UCRT64 (SDL2 + FFmpeg + MinGW)
+      - name: Setup MSYS2 UCRT64 (SDL2 + MinGW)
         id: msys2
         uses: msys2/setup-msys2@v2
         with:
@@ -52,7 +52,45 @@ jobs:
             mingw-w64-ucrt-x86_64-ninja
             mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-SDL2
-            mingw-w64-ucrt-x86_64-ffmpeg
+
+      - name: Download FFmpeg LGPL-only (BtbN win64-lgpl-shared)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zipPath = Join-Path $env:RUNNER_TEMP 'ffmpeg-lgpl.zip'
+          $extractDir = Join-Path $env:RUNNER_TEMP 'ffmpeg-lgpl'
+          $urls = @(
+            'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip',
+            'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-shared.zip'
+          )
+          $downloaded = $false
+          foreach ($u in $urls) {
+            try {
+              Write-Host "Baixando FFmpeg LGPL de $u"
+              Invoke-WebRequest -Uri $u -OutFile $zipPath -UseBasicParsing
+              $downloaded = $true
+              break
+            } catch {
+              Write-Warning "Falha ao baixar $u : $_"
+            }
+          }
+          if (-not $downloaded) { throw 'Não foi possível baixar o build FFmpeg LGPL-only (BtbN).' }
+          if (Test-Path $extractDir) { Remove-Item -Recurse -Force $extractDir }
+          Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
+          $root = Get-ChildItem -Path $extractDir -Directory | Select-Object -First 1
+          if (-not $root) { throw 'Pasta extraída do FFmpeg LGPL não encontrada.' }
+          $ffmpegExe = Join-Path $root.FullName 'bin\ffmpeg.exe'
+          if (-not (Test-Path $ffmpegExe)) { throw "ffmpeg.exe ausente em $ffmpegExe" }
+          $verOut = (& $ffmpegExe -version 2>&1) -join "`n"
+          Write-Host ($verOut -split "`n" | Select-Object -First 5 | Out-String)
+          if ($verOut -match '--enable-gpl' -or $verOut -match '--enable-nonfree') {
+            throw 'Build FFmpeg baixado contém --enable-gpl ou --enable-nonfree!'
+          }
+          if ($verOut -notmatch 'LGPL') {
+            throw 'Build FFmpeg baixado não declara licença LGPL!'
+          }
+          "HERMES_FFMPEG_DIR=$($root.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "FFmpeg LGPL validado: $($root.FullName)"
 
       - name: Ensure Inno Setup 6 is installed
         shell: pwsh

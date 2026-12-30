@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This document summarizes the third-party software components used by the official **Hermes** (`v0.1.4+`) release binaries published at [`use-hermes/use-hermes.github.io`](https://github.com/use-hermes/use-hermes.github.io/releases).
+This document summarizes the third-party software components used by the official **Hermes** (`v0.1.7+`) release binaries published at [`use-hermes/use-hermes.github.io`](https://github.com/use-hermes/use-hermes.github.io/releases).
 
 ## Sunshine & Moonlight
 
@@ -9,14 +9,18 @@ Official Hermes release installers (`v0.1.4+`) do **not** link, embed, or distri
 ## Components Actually Used by Platform
 
 ### macOS Server (`Hermes-*-macos-universal.dmg`)
-- Built directly on native Apple system frameworks (`ScreenCaptureKit`, `VideoToolbox`, `AppKit`, `CoreMedia`, `CoreVideo`, `CoreGraphics`, `Foundation`, `IOKit`, `AVFoundation`, `Carbon`, `Network`).
+- Built directly on native Apple system frameworks (`ScreenCaptureKit`, `VideoToolbox`, `AppKit`, `CoreMedia`, `CoreVideo`, `CoreGraphics`, `Foundation`, `IOKit`, `AVFoundation`, `Carbon`, `Network`, `CryptoKit`).
 
-### Ubuntu / Debian & Windows Viewers (`hermes-client_*_amd64.deb`, `Hermes-*-windows-x64.exe`)
+### Windows Viewer (`Hermes-*-windows-x64.exe`)
 - **SDL2** — Simple DirectMedia Layer (`zlib` License) — https://www.libsdl.org/
 - **FFmpeg** (`libavcodec`, `libavutil`, `libswscale`) — https://ffmpeg.org/
   - Used exclusively for **H.264 decoding** and pixel format conversion.
-  - Note: default system/MSYS2 builds (`libavcodec-dev` on Ubuntu 24.04 and `mingw-w64-ucrt-x86_64-ffmpeg` on MSYS2 UCRT64) may be compiled with `--enable-gpl` / `--enable-version3` (GPLv3). Transitioning viewer builds to an LGPL-only FFmpeg configuration (no GPL encoders) is planned.
-  - Please consult the corresponding upstream package license files for your platform if redistributing viewer binaries linked against GPL-enabled FFmpeg builds.
+  - Starting with `v0.1.7`, official Windows installers bundle **LGPL v2.1-only** shared FFmpeg builds from [`BtbN/FFmpeg-Builds`](https://github.com/BtbN/FFmpeg-Builds) (`win64-lgpl-shared`, compiled without `--enable-gpl`, `libx264`, `libx265`, or `libpostproc`).
+  - Dynamic linking allows users to replace the bundled `avcodec-*.dll`, `avutil-*.dll`, and `swscale-*.dll` libraries with compatible LGPL builds.
+
+### Ubuntu / Debian Viewer (`hermes-client_*_amd64.deb`)
+- **SDL2** — Simple DirectMedia Layer (`zlib` License) — https://www.libsdl.org/
+- **FFmpeg** (`libavcodec`, `libavutil`, `libswscale`) — dynamically linked against the user's installed system packages (not bundled inside the `.deb`).
 
 ### Desktop Shell & Platform Bridges
 - **Node.js** (MIT) — https://nodejs.org/
@@ -24,12 +28,13 @@ Official Hermes release installers (`v0.1.4+`) do **not** link, embed, or distri
 - **Vite** (MIT) — https://vite.dev/
 - **Lucide Icons** (ISC) — https://lucide.dev/
 - **Tailwind CSS** (MIT) — https://tailwindcss.com/
+- **Radix UI** (MIT) — https://www.radix-ui.com/
 
 ### Android Client (`Hermes-*-android.apk`)
 - **Android Jetpack / AndroidX & MediaCodec** (Apache-2.0) — https://developer.android.com/
 
 ### iOS / iPadOS Client (`Hermes-*-ios.ipa`)
-- Native Apple system frameworks (**SwiftUI**, **VideoToolbox**, **Network**).
+- Native Apple system frameworks (**SwiftUI**, **VideoToolbox**, **AVFoundation**, **Network**).
 
 ## Licenses & Upstream Sources
 
@@ -38,4 +43,3 @@ Official Hermes release installers (`v0.1.4+`) do **not** link, embed, or distri
 - ISC License: https://opensource.org/license/isc
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 - GNU LGPL v2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
-- GNU GPL v3.0: https://www.gnu.org/licenses/gpl-3.0.html

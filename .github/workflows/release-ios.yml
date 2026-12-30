@@ -42,6 +42,9 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
+          IFS='.' read -r V_MAJ V_MIN V_PAT _ <<< "$VERSION"
+          BUILD_NUM=$(( ${V_MAJ:-0} * 10000 + ${V_MIN:-1} * 100 + ${V_PAT:-7} ))
+          if [ "$BUILD_NUM" -lt 2 ]; then BUILD_NUM=2; fi
           mkdir -p dist/ios/Payload release-out checksums
           xcodebuild -project apps/ios/Hermes.xcodeproj \
             -scheme Hermes \
@@ -49,7 +52,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath dist/ios/Hermes.xcarchive \
             MARKETING_VERSION="$VERSION" \
-            CURRENT_PROJECT_VERSION="1" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
             CODE_SIGNING_ALLOWED=NO \
             archive
           APP_PATH="$(find dist/ios/Hermes.xcarchive/Products/Applications -maxdepth 1 -name '*.app' | head -n 1)"
