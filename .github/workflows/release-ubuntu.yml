@@ -45,8 +45,49 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            cmake ninja-build pkg-config g++ dpkg-dev \
-            libsdl2-dev libavcodec-dev libavutil-dev libswscale-dev
+            cmake ninja-build pkg-config g++ dpkg-dev xz-utils \
+            libsdl2-dev
+
+      - name: Download FFmpeg LGPL-only (BtbN linux64-lgpl-shared)
+        run: |
+          set -euo pipefail
+          ARCHIVE="${RUNNER_TEMP}/ffmpeg-linux-lgpl.tar.xz"
+          EXTRACT_DIR="${RUNNER_TEMP}/ffmpeg-linux-lgpl"
+          DOWNLOADED=0
+          for URL in \
+            "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz" \
+            "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl-shared.tar.xz"
+          do
+            echo "Baixando FFmpeg LGPL de ${URL}"
+            if curl -fsSL --retry 3 -o "${ARCHIVE}" "${URL}"; then
+              DOWNLOADED=1
+              break
+            fi
+          done
+          if [ "${DOWNLOADED}" -ne 1 ]; then
+            echo "Erro: falha ao baixar build FFmpeg LGPL-only para Linux." >&2
+            exit 1
+          fi
+          rm -rf "${EXTRACT_DIR}" && mkdir -p "${EXTRACT_DIR}"
+          tar -xf "${ARCHIVE}" -C "${EXTRACT_DIR}"
+          FFMPEG_ROOT="$(find "${EXTRACT_DIR}" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          if [ -z "${FFMPEG_ROOT}" ] || [ ! -x "${FFMPEG_ROOT}/bin/ffmpeg" ]; then
+            echo "Erro: bin/ffmpeg ausente em ${FFMPEG_ROOT}." >&2
+            exit 1
+          fi
+          VER_OUT="$("${FFMPEG_ROOT}/bin/ffmpeg" -version 2>&1)"
+          LIC_OUT="$("${FFMPEG_ROOT}/bin/ffmpeg" -L 2>&1)"
+          echo "${VER_OUT}" | head -n 5
+          if echo "${VER_OUT}" | grep -qE -- '--enable-gpl|--enable-nonfree'; then
+            echo "Erro: build FFmpeg Linux contém --enable-gpl ou --enable-nonfree!" >&2
+            exit 1
+          fi
+          if ! echo "${LIC_OUT}" | grep -qiE 'Lesser General Public License|LGPL'; then
+            echo "Erro: build FFmpeg Linux não declara licença LGPL em ffmpeg -L!" >&2
+            exit 1
+          fi
+          echo "HERMES_FFMPEG_DIR=${FFMPEG_ROOT}" >> "${GITHUB_ENV}"
+          echo "FFmpeg LGPL Linux validado: ${FFMPEG_ROOT}"
 
       - name: Build Ubuntu .deb package
         env:
